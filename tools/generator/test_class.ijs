@@ -1,7 +1,3 @@
-NB. load 'tools/generator/test_class.ijs'
-NB. context 'all-your-base'
-NB. context 'dnd-character'
-
 cocurrent 'jsonobject'
 
 isobject=:  ((0 < L.) *. (2 = #@$))
