@@ -1,0 +1,256 @@
+# J track test generator
+
+Generates the `test.ijs` of a practice exercise from its canonical data and a
+template. The templates follow the style of Jinja, the template language most
+Exercism generators use, but everything inside a tag is plain J.
+
+## Usage
+
+From the repository root, in a terminal:
+
+```
+jconsole tools/generator/run.ijs leap                 # writes exercises/practice/leap/test.ijs
+jconsole tools/generator/run.ijs leap path/to/dir     # reads path/to/dir/canonical-data.json only
+```
+
+Or in a J session:
+
+```j
+load 'tools/generator/generate.ijs'
+generate 'leap'                NB. writes exercises/practice/leap/test.ijs
+'path/to/dir' generate 'leap' NB. same, reading path/to/dir/canonical-data.json only
+echo generated 'leap'          NB. the J the template compiles to
+```
+
+## Templates
+
+Three kinds of tag, as in Jinja:
+
+| Tag | Jinja | Does |
+|---|---|---|
+| `{% J statement %}` | `{% for x in y %}` | runs a J line: `for_t. tests do.`, `if. iserror__t do.`, `else.`, `end.`, `k =. 0` |
+| `{= J expression =}` | `{{ x }}` | writes the value of a J expression (`":` is applied) |
+| `{# comment #}` | `{# comment #}` | nothing |
+
+Jinja's `{{ }}` is replaced by `{= =}` so that `{{ }}`, a direct definition in J,
+can be written in a template as plain text, without escaping.
+Inside `{% %}` and `{= =}` a J string may contain `%}` or `=}`.
+
+A line holding only a `{% %}` or `{# #}` tag disappears from the output,
+newline included; `{= =}` never removes a line:
+
+```
+{% for_t. tests do. %}          ->  (no line)
+NB. {= description__t =}        ->  NB. ability modifier for score 5 is -3
+{% end. %}                      ->  (no line)
+```
+
+### Names available in the testsuite
+
+| Name | Contains | Example |
+|---|---|---|
+| `name` | the exercise slug | `'dnd-character'` |
+| `tests` | every test, in canonical order (excluded tests removed) | loop with `for_t. tests do.` |
+| `groups` | the tests per group: one box per group of the canonical data, and one per case outside a group | `0 {:: groups` is the first group |
+| `suite` | the testsuite object itself | |
+| `solutionfile` | the solution file name, quoted for `load` | `'dnd-character.ijs'` |
+
+### Names available for a test `t`
+
+Each field of the test's json becomes a name; the generator adds the `*lit` names
+(J literals, ready to be written into the test file) and a few derived ones.
+Examples for `ability modifier for score 5 is -3` (dnd-character) and for
+`square 0 is invalid` (grains, an error):
+
+| Name | Contains | dnd-character | grains (error) |
+|---|---|---|---|
+| `description__t` | the description, as a string | `ability modifier for score 5 is -3` | `square 0 is invalid` |
+| `descriptionlit__t` | the description as a J literal: quoted, `'` doubled | `'ability modifier for score 5 is -3'` | `'square 0 is invalid'` |
+| `property__t` | the property, as in the json (camelCase) | `modifier` | `square` |
+| `argnames__t` | input field names (boxed) | `score` | `square` |
+| `argslit__t` | input values as J literals (boxed) | `5` | `0` |
+| `expectlit__t` | the whole expected value as a J literal (a string) | `_3` | the literal of the error object |
+| `expobject__t` | 1 when the expected value is an object | `0` | `1` |
+| `expnames__t` | for an object: its keys (boxed); empty otherwise | (empty) | `error` |
+| `expectlits__t` | for an object: one literal per key (boxed), parallel to `expnames__t`; empty otherwise | (empty) | `'square must be between 1 and 64'` |
+| `order__t` | the test's position in `tests`, from 1 (set when the template runs) | `3` | `8` |
+| `iserror__t` | 1 when the expected value is an error | `0` | `1` |
+| `errmsg__t` | the canonical error message, or `''` | `''` | `square must be between 1 and 64` |
+| `uuid__t`, `input__t`, `expected__t`, ... | the remaining json fields, as decoded | | |
+
+JSON `null` decodes to `0$0`, the same value as an empty list `[]`, so a template
+cannot tell them apart. Where the difference matters for an exercise, the template
+writer decides how to handle it.
+
+## Helpers
+
+Defined in `tools/generator/template/template.ijs`; every template can call them.
+The examples assume `name` is `'dnd-character'` and `t` is its third test
+(`order__t` 3): property `modifier`, input `{"score": 5}`, expected value `-3`.
+
+### The lines every test needs
+
+`y` is the test. Test names follow the track's format `test_<property>_test_<order>`:
+the property in snake_case and `order__t`, zero-padded.
+
+```
+{= ignoreline t =}              modifier_test_03_ignore=: 1 NB. Change this value to 0 to run this test
+{= testname t =}                test_modifier_test_03
+{= descriptionline t =}         Description=: 'ability modifier for score 5 is -3'
+{= testid t =}_expect=: 'domain error'     modifier_test_03_expect=: 'domain error'
+```
+
+`ignoreline` gives `0` for the first test only, so only the first test runs.
+
+### Calls
+
+These verbs output, as text, the call of the verb under test with the test's input
+values written in. `y` is the test. The verb's name is the property; give another
+name as `x` when the solution uses a different one.
+
+```
+{= asmonad t =}                          modifier 5
+{= 'modifier_character_' asmonad t =}    modifier_character_ 5
+```
+
+| Verb | Inputs | Output |
+|---|---|---|
+| `asmonad` | one, or none | `leapYear 2015`, `total ''` |
+| `asdyad` | two | `(2 2$'RCGG') plants 'Alice'` |
+| `asdyadswap` | two, in reverse order | `('Alice') plants 2 2$'RCGG'` |
+| `asboxes` | any number | `verb (a);(b);(c)` |
+
+Inputs are used in the order of the canonical data. The left argument of a dyad is
+always in parentheses. A verb given the wrong number of inputs stops with an error.
+
+### Values
+
+`assignlines t` outputs the test's values as assignments, one per line, indented by
+two spaces, with the copulas aligned:
+
+- each input, by its name;
+- the expected value: as `expected` when it is a plain value, one line per key when
+  it is an object, and nothing when the test expects an error.
+
+```
+{= assignlines t =}
+  score   =. 5
+  expected=. _3
+```
+
+For values the template builds itself, give the names as `x` and the J literals as
+`y`, both boxed and of the same length:
+
+```
+{= (argnames__t , <'expected') assignlines lits , <expectlit__t =}
+```
+
+### Text
+
+```
+{= snake 'leapYear' =}          leap_year
+{= snake name =}                dnd_character
+{= pad2 4 =}                    04
+{= quote 'it''s' =}             'it''s'   (the standard library's quote)
+```
+
+### A complete test
+
+```
+{% for_t. tests do. %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= assignlines t =}
+  assert expected -: {= asmonad t =}
+)
+
+{% end. %}
+```
+
+### A test that expects an error
+
+The test needs an `_expect` line and calls the verb without `assert`. From the grains
+template:
+
+```
+{% for_t. tests do. %}
+{= ignoreline t =}
+{% if. iserror__t do. %}
+{= testid t =}_expect=: 'domain error'
+{% end. %}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{% if. iserror__t do. %}
+  {= asmonad t =}
+{% else. %}
+  assert {= expectlit__t =} -: {= asmonad t =}
+{% end. %}
+)
+
+{% end. %}
+```
+
+For `square 0 is invalid` this writes:
+
+```j
+square_test_08_ignore=: 1 NB. Change this value to 0 to run this test
+square_test_08_expect=: 'domain error'
+test_square_test_08  =: monad define
+  Description=: 'square 0 is invalid'
+
+  square 0
+)
+```
+
+### Several groups
+
+Loop over each group with `n {:: groups` when the groups need different bodies. The
+numbering continues across groups, since the helpers use `order__t`. From the
+dnd-character template, the first two of its four groups:
+
+```
+{% for_t. 0 {:: groups do. %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+  assert {= expectlit__t =} -: {= 'modifier_character_' asmonad t =}
+)
+
+{% end. %}
+{% for_t. 1 {:: groups do. %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+  assert ability_within_range ability_character_ ''
+)
+
+{% end. %}
+```
+
+The first group gives `test_modifier_test_01` to `test_modifier_test_16`; the second
+group's test is `test_ability_test_17`.
+
+## Files
+
+```
+tools/generator/
+  run.ijs                   command line: jconsole tools/generator/run.ijs <slug> [<dir>]
+  generate.ijs              entry: context, generate 'slug', generated 'slug'
+  test_data.ijs             canonical-data.json -> boxed data
+  suite.ijs                 boxed data -> testsuite, test, input and expected locales
+  template/
+    template.ijs            the engine: loads tokenizer and compiler, runs templates (render), defines the helpers
+    tokenizer.ijs           template text -> tags and text (dyadic ;:)
+    compiler.ijs            tags -> source of a J verb (compile)
+    test/
+      run.ijs               jconsole tools/generator/template/test/run.ijs
+      template_test.ijs
+exercises/practice/<slug>/
+  .meta/template.ijs.tmpl   the template of that exercise
+  test.ijs                  generated
+```

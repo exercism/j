@@ -1,9 +1,11 @@
+NB. suite.ijs - turn boxed data from canocical-data.json into numbered locales locales.
+NB. Every field the json has becomes a name inside a locale
+NB. *lit names hold J representation of the values.
 cocurrent 'jsonobject'
 
 isobject=:  ((0 < L.) *. (2 = #@$))
 key_val=: <"1@|:
 lit=: <@(5!:6)
-
 
 cocurrent 'input'
 coinsert 'jsonobject'
@@ -18,21 +20,24 @@ destroy=: {{
   codestroy''
 }}
 
+
 cocurrent 'expected'
 coinsert 'jsonobject'
 NB. TODO: remove duplication of values in the case expected: error: ...
 create=:{{
-  expnames  =: ''
-  expvals   =: ''
+  expectlit =: 5!:6 <'y'
+  expobject =: isobject y
+  expnames  =: 0$a:
+  expvals   =: 0$a:
+  expectlits=: 0$a:
   errmsg    =: ''
-  expectlit =: ,lit <'y'                     NB. literal of the whole value
-  if. isobject y do.
+  if. expobject do.
     'expnames expvals'=: key_val y
     (expnames)=. expvals                      NB. an error object defines the name `error`
-    expectlit=: lit (expnames)                NB. one literal per key
+    expectlits=: lit (expnames)               
   end.
 
-  if. iserror=: (<'error') e. expnames do. 
+  if. iserror=: (<'error') e. expnames do.
     errmsg=: (error)
   end.
   ''
@@ -42,10 +47,12 @@ destroy=: {{
   codestroy''
 }}
 
+
 cocurrent 'test'
 create=: {{
   t=. |:y
   ({.t)=: {:t
+  descriptionlit=: 5!:6 <'description'     
   i=: input conew 'input'
   e=: expected conew 'expected'
   coinsert i , e
@@ -57,6 +64,7 @@ destroy=: {{
   destroy__e ''
   codestroy''
 }}
+
 
 cocurrent 'testsuite'
 
@@ -72,12 +80,5 @@ destroy=: {{
   codestroy''
 }}
 
+
 cocurrent 'base'
-load 'tools/generator/test_data.ijs'
-context=: {{
-  (test_data y) conew 'testsuite'
-  :
-  (x test_data y) conew 'testsuite'
-}}
-
-
