@@ -1,26 +1,8 @@
-load 'tools/generator/test_class.ijs'
+NB. command line entry: writes the test file of one exercise from its template
+NB. Usage:  jconsole bin/test_generator.ijs <slug> [<dir>]
+NB.   slug  the exercise, e.g. leap
+NB.   dir   optional: a directory holding a custom canonical-data.json (only it is read)
+NB. Run it from the repository root. The exercise needs .meta/template.ijs.tmpl
+NB. See tools/generator/README.md
 
-0 : 0 
-  Usage
-  jconsole bin/test_generator.ijs absolut-path-to-canonical-data-json
-  OR
-  jconsole bin/test_generator.ijs slug-on-problem-specs-github
-
-  This script expects that the path `exercise/practice/{slug}` already exists
-)
-
-0 : 0 
-  unicode characters are printed as `char_number { a.`
-  extended integers are not handled properly
-)
-
-main=: monad define
-  slug=: > _1 { ARGV
-  c=: slug conew 'testwriter'
-  path=: < 'exercises/practice/', slug , '/test.ijs'
-  tests__c 1!:2 path
-  exit 0
-)
-
-
-main''
+load 'tools/generator/run.ijs'
