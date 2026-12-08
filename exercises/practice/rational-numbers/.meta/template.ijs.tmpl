@@ -1,57 +1,47 @@
 load {= solutionfile =}
 
-{# A json pair [n, d] is a J rational: [1, 2] -> 1r2; a single json number stays a number.
-   The reduce group keeps its input as a pair (2 4): J reduces rational constants as it
-   reads them, so 2r4 would already be 1r2.
-   equal also checks that the result is a rational (3!:0 gives 128), so a float result
-   such as 0.5 for 1r2 fails. expreal returns a float and is compared with -: #}
-before_all=: monad define
-  equal=: (128 = 3!:0)@] *. -:
-  0
-)
-
-{# rat: a pair -> a rational constant (1 2 -> 1r2); tolit: a pair or a number -> J #}
-{% rat =. ":@{. , 'r' , ":@{: %}
-{% tolit =. ":!.15`rat @. (2 = #) %}
+{# A rational number is a pair  numerator denominator , as in the canonical data:
+   [1, 2] -> 1 2. Results are pairs in lowest terms, with a positive denominator.
+   A real number stays a single number. ":!.15 keeps floats short (0.3333333333333333). #}
 {# group 0: arithmetic: addition, subtraction, multiplication, division #}
 {% for_t. 0 {:: groups do. %}
-{% lits =. tolit each args__t , < expected__t %}
+{% lits =. ":!.15 each args__t , < expected__t %}
 {= ignoreline t =}
 {= testname t =}  =: monad define
   {= descriptionline t =}
 
 {= (argnames__t , <'expected') assignlines lits =}
-  assert expected equal r1 {= property__t =} r2
+  assert expected -: r1 {= property__t =} r2
 )
 
 {% end. %}
 {# group 1: absolute value #}
 {% for_t. 1 {:: groups do. %}
-{% lits =. tolit each args__t , < expected__t %}
+{% lits =. ":!.15 each args__t , < expected__t %}
 {= ignoreline t =}
 {= testname t =}  =: monad define
   {= descriptionline t =}
 
 {= (argnames__t , <'expected') assignlines lits =}
-  assert expected equal abs r
+  assert expected -: abs r
 )
 
 {% end. %}
 {# group 2: exponentiation of a rational number #}
 {% for_t. 2 {:: groups do. %}
-{% lits =. tolit each args__t , < expected__t %}
+{% lits =. ":!.15 each args__t , < expected__t %}
 {= ignoreline t =}
 {= testname t =}  =: monad define
   {= descriptionline t =}
 
 {= (argnames__t , <'expected') assignlines lits =}
-  assert expected equal r exprational n
+  assert expected -: r exprational n
 )
 
 {% end. %}
 {# group 3: exponentiation of a real number to a rational number (x renamed to base) #}
 {% for_t. 3 {:: groups do. %}
-{% lits =. tolit each args__t , < expected__t %}
+{% lits =. ":!.15 each args__t , < expected__t %}
 {= ignoreline t =}
 {= testname t =}  =: monad define
   {= descriptionline t =}
@@ -61,14 +51,14 @@ before_all=: monad define
 )
 
 {% end. %}
-{# group 4: reduction to lowest terms (input stays a pair) #}
+{# group 4: reduction to lowest terms #}
 {% for_t. 4 {:: groups do. %}
-{% lits =. (": each args__t) , < tolit expected__t %}
+{% lits =. ":!.15 each args__t , < expected__t %}
 {= ignoreline t =}
 {= testname t =}  =: monad define
   {= descriptionline t =}
 
 {= (argnames__t , <'expected') assignlines lits =}
-  assert expected equal reduce r
+  assert expected -: reduce r
 )
 {% end. %}
