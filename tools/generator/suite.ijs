@@ -6,6 +6,7 @@ cocurrent 'jsonobject'
 isobject=:  ((0 < L.) *. (2 = #@$))
 key_val=: <"1@|:
 lit=: <@(5!:6)
+litval=: {{ 5!:6 <'y' }}
 
 cocurrent 'input'
 coinsert 'jsonobject'
@@ -33,12 +34,11 @@ create=:{{
   errmsg    =: ''
   if. expobject do.
     'expnames expvals'=: key_val y
-    (expnames)=. expvals                      NB. an error object defines the name `error`
-    expectlits=: lit (expnames)               
+    expectlits=: litval each expvals
   end.
 
   if. iserror=: (<'error') e. expnames do.
-    errmsg=: (error)
+    errmsg=: > expvals {~ expnames i. <'error'
   end.
   ''
 }}
@@ -52,7 +52,7 @@ cocurrent 'test'
 create=: {{
   t=. |:y
   ({.t)=: {:t
-  descriptionlit=: 5!:6 <'description'     
+  descriptionlit=: 5!:6 <'description' 
   i=: input conew 'input'
   e=: expected conew 'expected'
   coinsert i , e
