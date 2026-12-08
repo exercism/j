@@ -224,7 +224,8 @@
         "uuid": "5a1afe73-e34d-4331-8490-ac67ddf92b44",
         "practices": [],
         "prerequisites": [],
-        "difficulty": 6
+        "difficulty": 6,
+        "status": "deprecated"
       },
       {
         "slug": "acronym",
