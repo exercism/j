@@ -1,0 +1,18 @@
+load {= solutionfile =}
+
+{# The garden is a character matrix, one row per json string:
+     ["   ", " * ", "   "] -> '   ',' * ',:'   '      [" * "] -> ,:' * '
+     [""] -> ,:''   (one row, no columns)             []      -> 0 0$''   (no rows)
+   gridlit: a json list of rows -> its J literal #}
+{% gridlit =. ('0 0$'''''"_)`((',' joinstring quote each@}:) , ',:' , quote@>@{:) @. (0 < #) %}
+{% for_t. tests do. %}
+{% lits =. gridlit each args__t , < expected__t %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= (argnames__t , <'expected') assignlines lits =}
+  assert expected -: annotate garden
+)
+
+{% end. %}
