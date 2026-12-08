@@ -441,6 +441,14 @@
         "practices": [],
         "prerequisites": [],
         "difficulty": 3
+      },
+      {
+        "slug": "complex-numbers",
+        "name": "Complex Numbers",
+        "uuid": "978a22a1-39f8-48b8-8e2c-88f16eb239ae",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
       }
     ]
   },
