@@ -1,0 +1,21 @@
+load {= solutionfile =}
+
+{# the results go up to 2^64 - 1, which a float can't hold exactly: -:!.0 makes sure the
+   solution uses extended integers (a tolerant -: would accept 2^64 as a float)
+   an invalid square passes if square either returns 0 or signals a domain error, as in collatz-conjecture #}
+{% for_t. tests do. %}
+{= ignoreline t =}
+{% if. iserror__t do. %}
+{= testid t =}_expect=: 'domain error'
+{% end. %}
+{= testname t =}  =: monad define
+{= descriptionline t =}
+
+{% if. iserror__t do. %}
+  assert 0 -: {= asmonad t =}
+{% else. %}
+  assert {= expectlit__t =} -:!.0 {= asmonad t =}
+{% end. %}
+)
+
+{% end. %}
