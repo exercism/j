@@ -441,6 +441,14 @@
         "practices": [],
         "prerequisites": [],
         "difficulty": 3
+      },
+      {
+        "slug": "rational-numbers",
+        "name": "Rational Numbers",
+        "uuid": "11953368-5c2b-4864-a4aa-395117509587",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
       }
     ]
   },
