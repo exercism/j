@@ -442,6 +442,14 @@
         "practices": [],
         "prerequisites": [],
         "difficulty": 3
+      },
+      {
+        "slug": "flower-field",
+        "name": "Flower Field",
+        "uuid": "fedc78dc-d338-46c2-95b1-7bf7f357ae7d",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
       }
     ]
   },
