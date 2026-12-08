@@ -1,0 +1,9 @@
+real     =: {.@+.
+imaginary=: {:@+.
+mul      =: *
+add      =: +
+sub      =: -
+div      =: %
+abs      =: |
+conjugate=: +
+exp      =: ^
