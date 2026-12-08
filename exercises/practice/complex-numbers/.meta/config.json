@@ -1,0 +1,19 @@
+{
+  "authors": [
+     "eNascimento178"
+  ],
+  "files": {
+    "solution": [
+      "complex-numbers.ijs"
+    ],
+    "test": [
+      "test.ijs"
+    ],
+    "example": [
+      ".meta/example.ijs"
+    ]
+  },
+  "blurb": "Implement complex numbers.",
+  "source": "Wikipedia",
+  "source_url": "https://en.wikipedia.org/wiki/Complex_number"
+}

@@ -1,0 +1,121 @@
+load {= solutionfile =}
+
+{# Inputs and expected values are J numbers: a json pair [re, im] is a complex number,
+   a single json number is a real number:
+     [1, 2] -> 1j2      5 -> 5      [0, "pi"] -> 0 j. 1p1      ["ln(2)", "pi"] -> (^. 2) j. 1p1
+   A pair holding a constant uses j. : in a literal, p and x multiply the whole complex
+   number (1j1p1 is (1 + i) * pi), so 1j1p1 can't write 1 + i * pi
+   One loop per group of the canonical data; exp gives results like _1j1.22e_16, so its
+   group compares within an absolute tolerance, the others with -: #}
+before_all=: monad define
+  equal_within=: {{ (x -:&$ y) *. m >: >./ , | x - y }}   NB. absolute tolerance m
+  0
+)
+
+{# json constants and their J form; (,'e') because a 1-character json string is a list #}
+{% CN =. 'pi';(,'e');'ln(2)';'ln(2)/2';'pi/4' %}
+{% CJ =. '1p1';'1x1';'(^. 2)';'(-: ^. 2)';'1r4p1' %}
+{# item : one number or constant -> J
+   pair : a pair of numbers -> a complex literal            1 2      -> 1j2
+   expr : a pair holding a constant -> a j. expression      0;'pi'   -> 0 j. 1p1
+   tolit: a real number, a pair of numbers or a pair with a constant -> J #}
+{% item =. ":!.15`((CJ , a:) {::~ CN i. <@,) @. (2 = 3!:0) %}
+{% pair =. ":!.15@{. , 'j' , ":!.15@{: %}
+{% expr =. item@>@{. , ' j. ' , item@>@{: %}
+{% tolit =. ":!.15`pair`expr @. ((0 < L.) + 2 = #) %}
+{# group 0: real part #}
+{% for_t. 0 {:: groups do. %}
+{% lits =. tolit each args__t , < expected__t %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+{= descriptionline t =}
+
+{= (argnames__t , <'expected') assignlines lits =}
+  assert expected -: {= property__t =} z
+)
+
+{% end. %}
+{# group 1: imaginary part #}
+{% for_t. 1 {:: groups do. %}
+{% lits =. tolit each args__t , < expected__t %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+{= descriptionline t =}
+
+{= (argnames__t , <'expected') assignlines lits =}
+  assert expected -: {= property__t =} z
+)
+
+{% end. %}
+{# group 2: imaginary unit #}
+{% for_t. 2 {:: groups do. %}
+{% lits =. tolit each args__t , < expected__t %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+{= descriptionline t =}
+
+{= (argnames__t , <'expected') assignlines lits =}
+  assert expected -: z1 {= property__t =} z2
+)
+
+{% end. %}
+{# group 3: arithmetic: addition, subtraction, multiplication, division #}
+{% for_t. 3 {:: groups do. %}
+{% lits =. tolit each args__t , < expected__t %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+{= descriptionline t =}
+
+{= (argnames__t , <'expected') assignlines lits =}
+  assert expected -: z1 {= property__t =} z2
+)
+
+{% end. %}
+{# group 4: absolute value #}
+{% for_t. 4 {:: groups do. %}
+{% lits =. tolit each args__t , < expected__t %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+{= descriptionline t =}
+
+{= (argnames__t , <'expected') assignlines lits =}
+  assert expected -: {= property__t =} z
+)
+
+{% end. %}
+{# group 5: complex conjugate #}
+{% for_t. 5 {:: groups do. %}
+{% lits =. tolit each args__t , < expected__t %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+{= descriptionline t =}
+
+{= (argnames__t , <'expected') assignlines lits =}
+  assert expected -: {= property__t =} z
+)
+
+{% end. %}
+{# group 6: complex exponential function #}
+{% for_t. 6 {:: groups do. %}
+{% lits =. tolit each args__t , < expected__t %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+{= descriptionline t =}
+
+{= (argnames__t , <'expected') assignlines lits =}
+  assert expected (1e_12 equal_within) exp z
+)
+
+{% end. %}
+{# group 7: operations between real numbers and complex numbers #}
+{% for_t. 7 {:: groups do. %}
+{% lits =. tolit each args__t , < expected__t %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+{= descriptionline t =}
+
+{= (argnames__t , <'expected') assignlines lits =}
+  assert expected -: z1 {= property__t =} z2
+)
+
+{% end. %}
