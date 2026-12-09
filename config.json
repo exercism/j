@@ -441,6 +441,14 @@
         "practices": [],
         "prerequisites": [],
         "difficulty": 3
+      },
+      {
+        "slug": "flatten-array",
+        "name": "Flatten Array",
+        "uuid": "a24ffa1a-090c-4d79-b16e-bbba3916dc04",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
       }
     ]
   },
