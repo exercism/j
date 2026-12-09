@@ -1,0 +1,116 @@
+load {= solutionfile =}
+
+{# map, filter, foldl and foldr are adverbs; the other properties are verbs.
+   The canonical functions are pseudocode strings, turned into J verbs by the table below.
+   The fold verb takes the accumulator on the left:  acc u el , so (acc, el) -> el / acc is %~
+     >: map list      (2&|) filter list      initial %~ foldl list      initial + foldr list
+   The function isn't assigned: it appears in the call, everything else is assigned. #}
+{% FN =. '(x) -> x modulo 2 == 1';'(x) -> x + 1';'(acc, el) -> el * acc';'(acc, el) -> el + acc';'(acc, el) -> el / acc' %}
+{% FJ =. '(2&|)';'>:';'*';'+';'%~' %}
+{# group 0: append #}
+{% for_t. 0 {:: groups do. %}
+{% keep =. argnames__t ~: <'function' %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= ((keep # argnames__t) , <'expected') assignlines (keep # argslit__t) , <expectlit__t =}
+  assert expected -: list1 append list2
+)
+
+{% end. %}
+{# group 1: concat #}
+{% for_t. 1 {:: groups do. %}
+{% keep =. argnames__t ~: <'function' %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= ((keep # argnames__t) , <'expected') assignlines (keep # argslit__t) , <expectlit__t =}
+  assert expected -: concat lists
+)
+
+{% end. %}
+{# group 2: filter #}
+{% for_t. 2 {:: groups do. %}
+{% keep =. argnames__t ~: <'function' %}
+{% fi =. FN i. args__t {~ argnames__t i. <'function' %}
+{% if. fi = #FN do. ('list-ops: no J verb for ', > args__t {~ argnames__t i. <'function') 13!:8 (3) end. %}
+{% fn =. > fi { FJ %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= ((keep # argnames__t) , <'expected') assignlines (keep # argslit__t) , <expectlit__t =}
+  assert expected -: {= fn =} filter list
+)
+
+{% end. %}
+{# group 3: length #}
+{% for_t. 3 {:: groups do. %}
+{% keep =. argnames__t ~: <'function' %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= ((keep # argnames__t) , <'expected') assignlines (keep # argslit__t) , <expectlit__t =}
+  assert expected -: length list
+)
+
+{% end. %}
+{# group 4: map #}
+{% for_t. 4 {:: groups do. %}
+{% keep =. argnames__t ~: <'function' %}
+{% fi =. FN i. args__t {~ argnames__t i. <'function' %}
+{% if. fi = #FN do. ('list-ops: no J verb for ', > args__t {~ argnames__t i. <'function') 13!:8 (3) end. %}
+{% fn =. > fi { FJ %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= ((keep # argnames__t) , <'expected') assignlines (keep # argslit__t) , <expectlit__t =}
+  assert expected -: {= fn =} map list
+)
+
+{% end. %}
+{# group 5: foldl (the old (x, y) cases are excluded in tests.toml) #}
+{% for_t. 5 {:: groups do. %}
+{% keep =. argnames__t ~: <'function' %}
+{% fi =. FN i. args__t {~ argnames__t i. <'function' %}
+{% if. fi = #FN do. ('list-ops: no J verb for ', > args__t {~ argnames__t i. <'function') 13!:8 (3) end. %}
+{% fn =. > fi { FJ %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= ((keep # argnames__t) , <'expected') assignlines (keep # argslit__t) , <expectlit__t =}
+  assert expected -: initial {= fn =} foldl list
+)
+
+{% end. %}
+{# group 6: foldr (the old (x, y) cases are excluded in tests.toml) #}
+{% for_t. 6 {:: groups do. %}
+{% keep =. argnames__t ~: <'function' %}
+{% fi =. FN i. args__t {~ argnames__t i. <'function' %}
+{% if. fi = #FN do. ('list-ops: no J verb for ', > args__t {~ argnames__t i. <'function') 13!:8 (3) end. %}
+{% fn =. > fi { FJ %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= ((keep # argnames__t) , <'expected') assignlines (keep # argslit__t) , <expectlit__t =}
+  assert expected -: initial {= fn =} foldr list
+)
+
+{% end. %}
+{# group 7: reverse #}
+{% for_t. 7 {:: groups do. %}
+{% keep =. argnames__t ~: <'function' %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= ((keep # argnames__t) , <'expected') assignlines (keep # argslit__t) , <expectlit__t =}
+  assert expected -: reverse list
+)
+{% end. %}
