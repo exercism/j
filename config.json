@@ -441,6 +441,14 @@
         "practices": [],
         "prerequisites": [],
         "difficulty": 3
+      },
+      {
+        "slug": "game-of-life",
+        "name": "Conway's Game of Life",
+        "uuid": "69c5ee3d-821f-47f8-a9d3-e5bd09d4d545",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
       }
     ]
   },
