@@ -60,10 +60,16 @@ NB. decode
 NB. ____________________________________________________________________
 NB. workaround for bigint values in JSON
 NB. The available parser converts 19+ digits number to float, this verb makes sure the value is stored as extended precision (x:)
-form_bigint=: '(:|,|\[)\s*-?\d{19,}(?![\d.eE])'&((,&'x')rxapply)
+fix_bigint=: '(:|,|\[)\s*-?\d{19,}(?![\d.eE])'&((,&'x')rxapply)
+NB. workaround for null values inside lists in JSON
+NB. The available parser converts it to 0, this verb forces a null value inside a list to become an empty list
+fix_null=: '(:|,|\[)\s*null(?!\w)'&((rplc&('null';'[]'))rxapply)
+
+fix_json=: fix_bigint@fix_null
+
 decode=:{{
   try.
-    assert. *./ ((0~:L.),(2 = # , {:)@$) data=. dec_pjson_ form_bigint y
+    assert. *./ ((0~:L.),(2 = # , {:)@$) data=. dec_pjson_ fix_json y
   catch.
     'canonical-data.json: not a valid JSON object' 13!:8 (3)
   end.
