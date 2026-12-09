@@ -1,31 +1,133 @@
-require 'strings convert/json web/gethttp'
-load 'tools/generator/toml_parser.ijs'
+NB. Exercism test-data reader
+require 'strings regex convert/pjson web/gethttp'
 
-format_tests=: monad define
-  github_data_path=. 'https://raw.githubusercontent.com/exercism/problem-specifications/main/exercises/', '/canonical-data.json' ,~ ]
+NB. validation
+NB. ____________________________________________________________________
 
-  NB. get the column where the tests are located at the hihgest level
-  tests_idx=. {::~ (1 , (<'cases') i.~ {.)
+NB. Also:  *./@e.&'0123456789abcdefghijklmnopqrstuvwxyz-' *. *@# *. -.@(+./)@({. , {: , [: +./ 2 *./\ ])@('-'&E.)
+valid_slug=: '[a-z0-9]+(-[a-z0-9]+)*'&rxeq
 
-  NB. It produces an array with all tests from the json
-  NB. it all values containing the tests then spread the boxes of level 2 and finally gets the ones which are tables
-  get_cases     =. $:^:((<'cases') e. {.)each @: (#~ 2 = # every) @: (<S:_1) @: tests_idx
-  flatten_cases =. ([: ; (<^:(1 -.@-: #@$))each)^:_
-    
-  try.
-    data=. dec_json 1!:1 < y
-  catch.
-    data=. dec_json gethttp github_data_path y
+
+NB. sources
+NB. ____________________________________________________________________
+
+NB. configlet_cache_dir '' returns the exercises dir of configlet's cached problem-specifications as described in the docs
+configlet_cache_dir=:{{
+  exe=. hostpathsep 'bin/configlet' , #&'.exe' IFWIN
+  'PREFIX len'=. (] ; #) 'Using cached ''problem-specifications'' dir: '
+
+  NB. take the first line of configlet output, if it starts with PREFIX drop it (the rest is the path), else ''
+  parse_dir=. (''"_)`(len&}.) @. (PREFIX -: len&{.) @ ({.~ i.&1@:(e.&CRLF))
+
+  dir=. parse_dir shell exe , ' info -o -v d'
+  dir=. (,&'/exercises/')^:(*@#) dir
+  dir
+}}
+
+fetch_remote=: ''"_ ^: ('{'~:{.) @ ('-s'&gethttp)
+fetch_local =: ''"_ ^: (-:&_1) @ freads @ hostpathsep
+
+FILE=: '/canonical-data.json'
+gh=: {{ fetch_remote 'https://raw.githubusercontent.com/exercism/problem-specifications/main/exercises/' , y , FILE }}
+sm=: {{ fetch_local 'problem-specifications/exercises/' , y , FILE }}
+cc=: {{ if. *@# d=. configlet_cache_dir '' do. fetch_local d , y , FILE else. '' end. }}    NB. also: (configlet_cache_dir '') fetch_local@([ , FILE ,~ ])^:(*@#@[) ]
+
+
+NB. additional_cases y   y: slug
+NB. TODO: additional_cases=: valid_file @ hostpathsep @ (,&'/additional-test-cases.json')
+
+
+NB. monad case: y is exercise slug. Returns the first hit of the git submodule, GitHub, or the configlet cache, in that order
+NB. dyad case : x is directory that contains a custom canonical-data.json, y is the exercise slug; Only x is tried, with no fallback
+read_data=:{{
+  if.     *@# r=. sm y do.
+  elseif. *@# r=. gh y do. 
+  elseif. *@# r=. cc y do. 
+  else.
+    ('Cannot locate ' , y , '/canonical-data.json (tried submodule problem-specifications, GitHub and configlet cache)') 13!:8 (48)
   end.
+  r
+  :
+  if. (0 e. $) x do. read_data y return. end.
+  if. *@# r=. fetch_local x , FILE do.
+  else.
+    ('Cannot locate canonical-data.json in ' , x) 13!:8 (48)
+  end.
+  r
+}}
 
-  name      =. ;@({: {~ (<'exercise') i.~ {.) data
-  all_tests =. flatten_cases get_cases data
-  
-  excl      =. get_exclude_tests y
-  uuids     =. ({: {~ (<'uuid') i.~ {.)every all_tests
+NB. decode
+NB. ____________________________________________________________________
+NB. workaround for bigint values in JSON
+NB. The available parser converts 19+ digits number to float, this verb makes sure the value is stored as extended precision (x:)
+fix_bigint=: '(:|,|\[)\s*-?\d{19,}(?![\d.eE])'&((,&'x')rxapply)
+NB. workaround for null values inside lists in JSON
+NB. The available parser converts it to 0, this verb forces a null value inside a list to become an empty list
+fix_null=: '(:|,|\[)\s*null(?!\w)'&((rplc&('null';'[]'))rxapply)
 
-  NB. attemps to remove `excl` from `all_tests` using uuid info. 
-  NB. if fails because `excl` is empty returns `all_tests`
-  tests=. (all_tests #~ [: ,@:-. e.&excl"0) :: all_tests uuids
-  name ; tests
-)
+fix_json=: fix_bigint@fix_null
+
+decode=:{{
+  try.
+    assert. *./ ((0~:L.),(2 = # , {:)@$) data=. dec_pjson_ fix_json y
+  catch.
+    'canonical-data.json: not a valid JSON object' 13!:8 (3)
+  end.
+  data
+}}
+
+NB. test extraction
+NB. ____________________________________________________________________
+get_cases=:{{
+  CASES        =. <'cases'
+  tests_idx    =. {::~ 1 ,~ [: i.&CASES {."1
+  test_cases    =. $:^:([: CASES&e. {."1)each @ tests_idx
+  flatten_cases=. ([: ; (<^:(1 -.@-: #@$))each)^:_
+  group        =. flatten_cases`(,@<) @. (2 = #@$) each
+  group @: test_cases y
+}}
+
+NB. excluded tests
+NB. ____________________________________________________________________
+
+NB. retrieve the boxed uuids of the tests marked `include = false`
+excluded_tests=:{{
+  lines=. dltb each @: cutLF                NB. trimmed lines
+  tests=. <;.1~ '[' = {.@>                  NB. one box per [uuid] section
+  flags=. #~ (<'include = false')&e.S:1     NB. keep the excluded sections
+  uuid =. [: }.@}:L:0 {.@>                  NB. '[abc]' -> 'abc'
+  uuid @: flags @: tests @: lines :: (''"_) y
+}}
+
+NB. dyad:  x is the boxed list of extracted test
+drop_excluded=:{{
+  toml  =. hostpathsep 'exercises/practice/' , y , '/.meta/tests.toml'
+  excl  =. excluded_tests freads toml        NB. if the file is missing nothing is excluded
+  uuid  =. ({:"1 {~ [: i.&(<'uuid') {."1)
+  keep  =. (#~ uuid every -.@e. excl"_)each
+  (#~ 0 < #every) keep x
+}}
+
+NB. entry points
+NB. ____________________________________________________________________
+
+load_exercise=:{{
+  data =. decode x read_data y
+  name =. ({::~ 1 ,~ [: i.&(<'exercise') {."1) data
+  if. name -.@-: y do. 
+    ('canonical-data.json is for exercise ''' , name , ''', expected ''' , y , '''') 13!:8 (3) 
+  end.
+  tests=. get_cases data
+  tests=. tests drop_excluded y
+  name ; <tests
+}}
+
+NB. monad case: y is exercise slug. Look for canonical-data.json at the problem-specifications submodule, the problem-specifications GitHub repo, and configlet cache
+NB. dyad case : x is directory that contains a custom canonical-data.json, y is the exercise slug; Only x is tried, with no fallback
+test_data=:{{
+  '' test_data y
+  :
+  'path slug'=. x;y
+  if. -. valid_slug slug do. ('Invalid exercise slug: ' , slug) 13!:8 (3) end.
+  path load_exercise slug
+}}
