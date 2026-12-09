@@ -8,7 +8,7 @@ load {= solutionfile =}
 {% exp =. '(' , (litval_jsonobject_ expnames__t) , ') ,. <"0 ] ' , litval_jsonobject_ ; expvals__t %}
 {= ignoreline t =}
 {= testname t =}  =: monad define
-  {= descriptionline t =}
+{= descriptionline t =}
 
 {= (argnames__t , <'expected') assignlines argslit__t , <exp =}
   assert expected -: count_words sentence
