@@ -1,0 +1,17 @@
+load {= solutionfile =}
+
+{# The matrix is a table of 0s and 1s, one row per json list, written as in flower-field:
+     [[0, 0, 0], [0, 1, 0], [0, 0, 0]] -> 0 0 0 , 0 1 0 ,: 0 0 0      [] -> 0 0$0
+   The decoder gives the rows as a boxed list; gridlit writes them as J rows #}
+{% gridlit =. ('0 0$0'"_)`(dltb@((' , ' joinstring ":each@}:) , ' ,: ' , ":@>@{:)) @. (0 < #) %}
+{% for_t. tests do. %}
+{% lits =. gridlit each args__t , < expected__t %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+{= descriptionline t =}
+
+{= (argnames__t , <'expected') assignlines lits =}
+  assert expected -: tick matrix
+)
+
+{% end. %}
