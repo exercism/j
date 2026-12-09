@@ -1,0 +1,15 @@
+load {= solutionfile =}
+
+{# The array is a J noun: a plain list of numbers when it doesn't nest (0 1 2), and nested
+   boxes when it does (1;(2 3 4 5 6 7);8). A json null decodes to an empty list (i.0),
+   so dropping nulls and dropping empty lists are the same step. #}
+{% for_t. tests do. %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+{= descriptionline t =}
+
+{= assignlines t =}
+  assert expected -: flatten array
+)
+
+{% end. %}
