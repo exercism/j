@@ -22,6 +22,7 @@ jobs:
           mv j9.7 /opt/j9.7
           rm -rf j9.7_linux64.tar.gz
           echo "/opt/j9.7/bin" >> $GITHUB_PATH
+          /opt/j9.7/bin/jconsole -js "load'pacman'" "'update'jpkg''" "'install'jpkg'general/unittest'" "exit 0"
 
       - name: Verify all exercises
         run: bin/verify-exercises.sh
