@@ -1,0 +1,45 @@
+{
+  "introduction": {
+    "authors": [
+      "<github-user>"
+    ]
+  },
+  "approaches": [
+    {
+      "uuid": "038c7daa-d43d-4593-863c-45cb0545944b",
+      "slug": "set-intersection",
+      "title": "Intersect row maxima and column minima",
+      "blurb": "Find the positions of all row maxima and all column minima, and keep the positions found in both.",
+      "authors": [
+        "<github-user>"
+      ]
+    },
+    {
+      "uuid": "ca354763-4f37-4a05-b553-9c7dfbd57edf",
+      "slug": "mask-to-positions",
+      "title": "Build a mask, then find its positions",
+      "blurb": "Mark the saddle points with a 0/1 matrix, then turn the marked cells into row and column indices.",
+      "authors": [
+        "<github-user>"
+      ]
+    },
+    {
+      "uuid": "1beec347-3d40-4d25-b7f2-cd4d7bebdbb6",
+      "slug": "outer-product",
+      "title": "Compare row maxima with column minima",
+      "blurb": "A table of row maximum equals column minimum is already the saddle mask, without looking at the matrix again.",
+      "authors": [
+        "<github-user>"
+      ]
+    },
+    {
+      "uuid": "09fca950-62d7-4722-813a-99c59f4472c9",
+      "slug": "tagged-cells",
+      "title": "Tag each cell with its position",
+      "blurb": "Join each value to its row and column in a 3-dimensional array, then select the cells that are saddle points.",
+      "authors": [
+        "<github-user>"
+      ]
+    }
+  ]
+}

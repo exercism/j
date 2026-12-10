@@ -1,0 +1,3 @@
+rowmax=: $ #: I.@,@(= >./"1)
+colmin=: $ #: I.@,@(="1 <./)
+saddle_points=: rowmax ([ #~ e.) colmin
