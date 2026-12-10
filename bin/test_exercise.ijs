@@ -1,39 +1,45 @@
-#! /opt/j9.5/bin/jconsole
+#! /opt/j9.7/bin/jconsole
 
-try_error=: 3 : 0
-  for_i. y do. 
-    test_name      =. > i
-    error_expected =. ( 5 }. test_name , '_expect')~
-    try.
-      0!:100 fputs test_name , (quote'')
-    catch.
-      errname=. > (<: 13!:11'') { 9!:8''
-      if. errname -.@-: error_expected do.
-        0 return.
-      end.
-    end.
-  end.
-  1 return.
+NB. Test the example solution of an exercise with the `general/unittest` addon.
+NB.
+NB. usage: jconsole bin/test_exercise.ijs exercises/practice/leap/
+NB.
+NB. Prints the unittest report.
+NB. The exit code is 0 if every test passed, 1 otherwise.
+
+NB. x: absolute path of the example solution,  y: content of test.ijs
+NB. Test the example solution instead of the stub, and run the ignored tests too
+prepare=: dyad define
+  y=. ('load ''[^'']+[.]ijs''' ; 'load <' , quote x) rxrplc y
+  ('_ignore *=: *\d+' ; '_ignore=: 0') rxrplc y
+)
+
+NB. x: content of test.ijs,  y: unittest report
+NB. Every test must be reported as OK, without errors outside of the tests (e.g. in `after_all`)
+passed=: dyad define
+  tests=. # '^test_\w+ *=:' rxmatches x
+  ok   =. # '^\w+ [ .]*OK$' rxmatches y
+  error=. # '^(Suite|Test) Error:$' rxmatches y
+  (0 < tests) *. (tests = ok) *. 0 = error
 )
 
 main=: monad define
-  exercise_dir=. _1 { ARGV
-  1!:44 >exercise_dir
-  tests=. ('[a-zA-Z0-9[-]*]*[.]ijs'; '.meta/example.ijs') rxrplc 1!:1 <'test.ijs'     NB. Replace load directive for the tests
-  0!:0 tests                                                                          NB. load to put the tests in `nl`
-  before_all ''                                                                       NB. tests verbs depends on values setted at `before_all`
-  tests=. 'test_' nl 3                                                                NB. get defined tests from `nl`
-  errors=. ('test_'&,)each (_7&}.)each '_expect*' nl 0
-
-  if. 0-.@-:#errors do.
-    'expect_value expect_error'=. (tests e. errors) </. tests
-    test_values=. 0!:3 fputs (,&(quote''))every expect_value
-    test_errors=. try_error expect_error
-    exit -.(test_values *. test_errors)
-  else.
-    exit -. 0!:3 fputs (,&(quote''))every tests
-  end.
-
+  require 'regex general/unittest'
+  1!:44 > _1 { ARGV
+  example=. (jpathsep 1!:43 '') , '/.meta/example.ijs'   NB. absolute, as the tests are run from `~temp`
+  tests=. example prepare 1!:1 < 'test.ijs'
+  temp_path=. jpath '~temp/test_exercise.ijs'
+  tests 1!:2 < temp_path
+  report=. unittest temp_path
+  1!:55 < temp_path
+  echo report
+  exit -. tests passed report
 )
 
-main''
+NB. Without this, jconsole waits for input after an uncaught error
+main_or_fail=: monad define
+  try. main '' catch. echo 13!:12 '' end.
+  exit 1
+)
+
+main_or_fail ''
