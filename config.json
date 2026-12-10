@@ -441,6 +441,14 @@
         "practices": [],
         "prerequisites": [],
         "difficulty": 3
+      },
+      {
+        "slug": "saddle-points",
+        "name": "Saddle Points",
+        "uuid": "76ba4aeb-1b02-49af-a06c-e05b8468af9e",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4
       }
     ]
   },
