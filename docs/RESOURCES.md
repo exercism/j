@@ -1,21 +1,28 @@
-# NuVoc
+# Resources
 
-The [NuVoc][nuvoc-link] is the definitive J reference.
-It is a highly concise and information dense overview of the J primitives and language.
+## NuVoc
 
-# Community
+[NuVoc][nuvoc-link] is the definitive reference for J's primitives.
+
+## Community
 
 - [forums][forums-link] mailing lists
 - [r/apljk][reddit-link] subreddit
 - [discord][discord-link] channel
 
-# Rosetta Code
+## Rosetta Code
 
-Many rosetta tasks have `J` solutions.
+Many [Rosetta Code][rosetta-link] tasks have J solutions.
 It's a good resource to find J programs to study.
-[Here](https://rosettacode.org/wiki/Sudoku#J) is a sudoku solver by Roger Hui.
+
+## Essays
+
+The J Wiki has many essays exploring problems in J.
+For example, [Sudoku][sudoku-link] is a sudoku solver by Roger Hui.
 
 [nuvoc-link]: https://code.jsoftware.com/wiki/NuVoc
 [forums-link]: https://code.jsoftware.com/wiki/System/Forums
 [reddit-link]: https://www.reddit.com/r/apljk/
-[discord-link]: https://discord.gg/jA4pRNx5
+[discord-link]: https://discord.com/invite/yHna7nt7zx
+[rosetta-link]: https://rosettacode.org/wiki/Category:J
+[sudoku-link]: https://code.jsoftware.com/wiki/Essays/Sudoku
