@@ -458,7 +458,7 @@ test_allergies_test_42  =: monad define
 
   NB. score    =. 1
   NB. expected =. (,<'eggs'
-  assert (,<'eggs' -: list 1
+  assert (,<'eggs') -: list 1
 )
 
 allergies_test_43_ignore=: 1 NB. Change this value to 0 to run this test
@@ -468,7 +468,7 @@ test_allergies_test_43  =: monad define
 
   NB. score    =. 2
   NB. expected =. (,<'peanuts'
-  assert (,<'peanuts' -: list 2
+  assert (,<'peanuts') -: list 2
 )
 
 allergies_test_44_ignore=: 1 NB. Change this value to 0 to run this test
@@ -478,7 +478,7 @@ test_allergies_test_44  =: monad define
 
   NB. score    =. 8
   NB. expected =. (,<'strawberries'
-  assert (,<'strawberries' -: list 8
+  assert (,<'strawberries') -: list 8
 )
 
 allergies_test_45_ignore=: 1 NB. Change this value to 0 to run this test
@@ -488,7 +488,7 @@ test_allergies_test_45  =: monad define
 
   NB. score    =. 3
   NB. expected =. 'eggs';'peanuts'
-  assert ('eggs';'peanuts' -: list 3
+  assert ('eggs';'peanuts') -: list 3
 )
 
 allergies_test_46_ignore=: 1 NB. Change this value to 0 to run this test
@@ -498,7 +498,7 @@ test_allergies_test_46  =: monad define
 
   NB. score    =. 5
   NB. expected =. 'eggs';'shellfish'
-  assert ('eggs';'shellfish' -: list 5
+  assert ('eggs';'shellfish') -: list 5
 )
 
 allergies_test_47_ignore=: 1 NB. Change this value to 0 to run this test
@@ -508,7 +508,7 @@ test_allergies_test_47  =: monad define
 
   NB. score    =. 248
   NB. expected =. 'strawberries';'tomatoes';'chocolate';'pollen';'cats'
-  assert ('strawberries';'tomatoes';'chocolate';'pollen';'cats' -: list 248
+  assert ('strawberries';'tomatoes';'chocolate';'pollen';'cats') -: list 248
 )
 
 allergies_test_48_ignore=: 1 NB. Change this value to 0 to run this test
@@ -518,7 +518,7 @@ test_allergies_test_48  =: monad define
 
   NB. score    =. 255
   NB. expected =. 'eggs';'peanuts';'shellfish';'strawberries';'tomatoes';'chocolate';'pollen';'cats'
-  assert ('eggs';'peanuts';'shellfish';'strawberries';'tomatoes';'chocolate';'pollen';'cats' -: list 255
+  assert ('eggs';'peanuts';'shellfish';'strawberries';'tomatoes';'chocolate';'pollen';'cats') -: list 255
 )
 
 allergies_test_49_ignore=: 1 NB. Change this value to 0 to run this test
@@ -528,7 +528,7 @@ test_allergies_test_49  =: monad define
 
   NB. score    =. 509
   NB. expected =. 'eggs';'shellfish';'strawberries';'tomatoes';'chocolate';'pollen';'cats'
-  assert ('eggs';'shellfish';'strawberries';'tomatoes';'chocolate';'pollen';'cats' -: list 509
+  assert ('eggs';'shellfish';'strawberries';'tomatoes';'chocolate';'pollen';'cats') -: list 509
 )
 
 allergies_test_50_ignore=: 1 NB. Change this value to 0 to run this test
@@ -538,6 +538,6 @@ test_allergies_test_50  =: monad define
 
   NB. score    =. 257
   NB. expected =. (,<'eggs'
-  assert (,<'eggs' -: list 257
+  assert (,<'eggs') -: list 257
 )
 
