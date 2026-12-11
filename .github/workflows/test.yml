@@ -17,11 +17,12 @@ jobs:
 
       - name: Install J
         run: |
-          wget https://www.jsoftware.com/download/j9.5/install/j9.5_linux64.tar.gz
-          tar -xvf j9.5_linux64.tar.gz
-          mv j9.5 /opt/j9.5
-          rm -rf j9.5_linux64.tar.gz
-          echo "/opt/j9.5/bin" >> $GITHUB_PATH
+          wget https://www.jsoftware.com/download/j9.7/install/j9.7_linux64.tar.gz
+          tar -xvf j9.7_linux64.tar.gz
+          mv j9.7 /opt/j9.7
+          rm -rf j9.7_linux64.tar.gz
+          echo "/opt/j9.7/bin" >> $GITHUB_PATH
+          /opt/j9.7/bin/jconsole -js "load'pacman'" "'update'jpkg''" "'install'jpkg'general/unittest'" "exit 0"
 
       - name: Verify all exercises
         run: bin/verify-exercises.sh
