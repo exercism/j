@@ -8,7 +8,7 @@ load {= solutionfile =}
 {% lits =. gridlit each args__t , < expected__t %}
 {= ignoreline t =}
 {= testname t =}  =: monad define
-{= descriptionline t =}
+  {= descriptionline t =}
 
 {= (argnames__t , <'expected') assignlines lits =}
   assert expected -: tick matrix
