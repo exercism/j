@@ -13,6 +13,10 @@ jconsole bin/test_generator.ijs leap                  # writes exercises/practic
 jconsole bin/test_generator.ijs leap path/to/dir      # reads path/to/dir/canonical-data.json only
 ```
 
+Without a directory, `canonical-data.json` is read from the first of: the
+`problem-specifications` submodule (`git submodule update --init` fetches it),
+GitHub, and configlet's cache.
+
 Or in a J session:
 
 ```j
@@ -108,6 +112,8 @@ the property in snake_case and `order__t`, zero-padded.
 
 `ignoreline` gives `0` for the first test only, so only the first test runs.
 
+None of these indents: the template writes the indentation, as in `  {= descriptionline t =}`.
+
 ### Calls
 
 These verbs output, as text, the call of the verb under test with the test's input
@@ -131,8 +137,9 @@ always in parentheses. A verb given the wrong number of inputs stops with an err
 
 ### Values
 
-`assignlines t` outputs the test's values as assignments, one per line, indented by
-two spaces, with the copulas aligned:
+`assignlines t` outputs the test's values as assignments, one per line, with the
+copulas aligned. It is the one helper that indents: every line gets two spaces, so
+write it at the start of the line:
 
 - each input, by its name;
 - the expected value: as `expected` when it is a plain value, one line per key when
@@ -260,6 +267,7 @@ tools/generator/
 exercises/practice/<slug>/
   .meta/template.ijs.tmpl   the template of that exercise
   test.ijs                  generated
+problem-specifications/     submodule: the canonical data
 ```
 
 `generate.ijs` connects the engine to the rest: it sets `NAMES_jtemplate_`, the

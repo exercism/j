@@ -9,11 +9,11 @@ failed=: {{ try. 0 [ T y catch. 1 end. }}
 
 NB. tokenizer
 assert (kinds T 'a{% s %}b{= e =}{# c #}') -: 0 1 2
-assert (texts T 'a{% s %}b') -: 'a';'b'
+assert (texts T 'a{% s %}b') -: (,'a');,'b'
 assert failed '{% x'
 assert (bodies T '{% a ''%}'' %}') -: ,<' a ''%}'' '        NB. closer inside a J string
-assert (texts T 'a',LF,'  {% x %}',LF,'b') -: ('a',LF);'b'    NB. standalone line removed
-assert (texts T '{% a %}',LF,'{% b %}',LF,'z') -: '';'';'z'
+assert (texts T 'a',LF,'  {% x %}',LF,'b') -: ('a',LF);,'b'   NB. standalone line removed
+assert (texts T '{% a %}',LF,'{% b %}',LF,'z') -: '';'';,'z'
 assert (texts T 'a {% x %} b') -: 'a ';' b'                  NB. inline tag untouched
 assert (texts T '{= x =}',LF) -: '';,LF                      NB. {= =} never removes a line
 
@@ -29,7 +29,7 @@ create=: {{ name=: 'demo' [ groups=: tests=: y [ '' }}
 cocurrent 'base'
 
 NAMES_jtemplate_=: 'name';'tests'
-suite=: ((<'one';'add';0) conew 'fakecase') , (<'two';'sub';1) conew 'fakecase'
+suite=: (('one';'add';0) conew 'fakecase') , ('two';'sub';1) conew 'fakecase'
 suite=: suite conew 'fakesuite'
 r=: {{ x render_jtemplate_ suite }}
 j=: {{ ; y ,&.> LF }}

@@ -17,7 +17,7 @@ pad2=: , @: ('r<0>2.0'&(8!:2))
 
 NB. lines every test needs
 NB. _____________________________________________________________________
-NB. y is the test in all of them
+NB. y is the test in all of them; none adds indentation
 
 
 NB. Outputs the base of the test's names: leap_year_test_04
@@ -32,13 +32,12 @@ NB.   leap_year_test_02_ignore=: 1 NB. Change this value to 0 to run this test
 ignoreline=: {{ (testid y) , '_ignore=: ' , ('0';'1 NB. Change this value to 0 to run this test') {::~ 1 < order__y }}
 
 NB. Outputs the Description line the test runner needs: Description=: 'year divisible by 4'
-descriptionline=: {{ '  Description=: ' , descriptionlit__y }}
+descriptionline=: {{ 'Description=: ' , descriptionlit__y }}
 
 NB. values
 NB. _____________________________________________________________________
-NB. TODO: revisit the layout of the generated lines. assignlines indents by two spaces
-NB.   Decide on one rule for every helper: either the helpers follow the track's style (two spaces inside a test), 
-NB.   or the template controls all layout. If the template should control it, a multi-line helper needs a way to indent every line, not only the first.
+NB. assignlines is the one helper that indents: it outputs several lines, and
+NB. indents each of them by two spaces, the indentation inside a test.
 
 
 NB. monad case: y is the test. Outputs its input and expected value as assignments:
