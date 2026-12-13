@@ -5,10 +5,10 @@ load {= solutionfile =}
      'one fish two fish' -> (<;._1 ' one fish two') ,. <"0 ] 1 2 1
    The canonical data lists the words in that order, so the expected value keeps it. #}
 {% for_t. tests do. %}
-{% exp =. '(' , (litval_jsonobject_ expnames__t) , ') ,. <"0 ] ' , litval_jsonobject_ ; expvals__t %}
+{% exp =. '(' , (lit expnames__t) , ') ,. <"0 ] ' , lit ; expvals__t %}
 {= ignoreline t =}
 {= testname t =}  =: monad define
-{= descriptionline t =}
+  {= descriptionline t =}
 
 {= (argnames__t , <'expected') assignlines argslit__t , <exp =}
   assert expected -: count_words sentence
