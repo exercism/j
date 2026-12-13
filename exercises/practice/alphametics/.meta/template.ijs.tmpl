@@ -1,11 +1,12 @@
 load {= solutionfile =}
 
 {# solve y: y is the puzzle. It returns  letters ; digits  with the letters in
-   alphabetical order, e.g.  'BIL' ; 9 1 0  for 'I + BB == ILL'.
+   order of first appearance in the puzzle (as ~. gives them), e.g.
+   'IBL' ; 1 9 0  for 'I + BB == ILL'.
    A puzzle without a solution (null in the canonical data) returns  '' ; i.0 #}
 {% for_t. tests do. %}
 {% if. isobject expected__t do. %}
-{% o =. /: expnames__t %}
+{% o =. (; expnames__t) i. ~. (#~ e.&(; expnames__t)) > {. args__t %}
 {% exp =. (quote ; o { expnames__t) , ' ; ' , ": ; o { expvals__t %}
 {% else. %}
 {% exp =. ''''' ; i.0' %}
