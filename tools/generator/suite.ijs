@@ -1,19 +1,17 @@
-NB. suite.ijs - turn boxed data from canocical-data.json into numbered locales locales.
+NB. suite.ijs - turn boxed data from canonical-data.json into numbered locales.
 NB. Every field the json has becomes a name inside a locale
 NB. *lit names hold J representation of the values.
 cocurrent 'jsonobject'
 
 isobject=:  ((0 < L.) *. (2 = #@$))
 key_val=: <"1@|:
-lit=: <@(5!:6)
-litval=: {{ 5!:6 <'y' }}
+lit=: {{ 5!:6 <'y' }}      NB. a value -> its J literal: 1 2 3 -> '1 2 3'
 
 cocurrent 'input'
 coinsert 'jsonobject'
 create=:{{
   'argnames args'=: key_val y
-  (argnames)=. args
-  argslit=: lit (argnames)
+  argslit=: lit each args
   ''
 }}
 
@@ -26,15 +24,12 @@ cocurrent 'expected'
 coinsert 'jsonobject'
 NB. TODO: remove duplication of values in the case expected: error: ...
 create=:{{
-  expectlit =: 5!:6 <'y'
-  expobject =: isobject y
-  expnames  =: 0$a:
-  expvals   =: 0$a:
-  expectlits=: 0$a:
+  expectlit =: lit y
+  'expnames expvals expectlits'=: 3 # < 0$a:
   errmsg    =: ''
-  if. expobject do.
+  if. isobject y do.
     'expnames expvals'=: key_val y
-    expectlits=: litval each expvals
+    expectlits=: lit each expvals
   end.
 
   if. iserror=: (<'error') e. expnames do.
@@ -68,15 +63,19 @@ destroy=: {{
 
 cocurrent 'testsuite'
 
+NB. Each test gets order: its position in tests, from 1, counting all groups
 create=: {{
   'name tests'=: y
+  suite=: coname ''
+  solutionfile=: quote name , '.ijs'
   groups=: (conew&'test' every) each tests
   tests=: (<S:0) groups
+  (>: i. # tests) {{ order__y=: x }}"0 tests
   ''
 }}
 
 destroy=: {{
-  NB. destroy each test also
+  NB. TODO: destroy each test also
   codestroy''
 }}
 

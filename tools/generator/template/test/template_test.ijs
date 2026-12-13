@@ -1,4 +1,4 @@
-NB. template engine tests: tokenizer and rendering against a fake testsuite
+NB. template engine tests: tokenizer and rendering against a fake object
 
 cocurrent 'base'
 T=: tokenize_jtemplate_
@@ -21,13 +21,14 @@ NB. lone { before a tag stays text (merge relies on this)
 assert (texts T '{{{% a %}') -: '{{';''
 assert (kinds T 'a{b{= x =}') -: ,1
 
-NB. rendering against a fake suite
+NB. rendering against a fake object: the template gets name and tests
 cocurrent 'fakecase'
 create=: {{ 'description property iserror'=: y [ '' }}
 cocurrent 'fakesuite'
 create=: {{ name=: 'demo' [ groups=: tests=: y [ '' }}
 cocurrent 'base'
 
+NAMES_jtemplate_=: 'name';'tests'
 suite=: ((<'one';'add';0) conew 'fakecase') , (<'two';'sub';1) conew 'fakecase'
 suite=: suite conew 'fakesuite'
 r=: {{ x render_jtemplate_ suite }}
