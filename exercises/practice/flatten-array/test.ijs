@@ -47,7 +47,7 @@ test_flatten_test_05  =: monad define
 
 flatten_test_06_ignore=: 1 NB. Change this value to 0 to run this test
 test_flatten_test_06  =: monad define
-  Description=: '6 level nesting'
+  Description=: '5 level nesting with multiple nested arrays'
 
   array   =. (<1),(<(<2),(<,<,3),(<(<4),<,<,5),(<6),<7),<8
   expected=. 01+i.8
@@ -83,7 +83,7 @@ test_flatten_test_09  =: monad define
 
 flatten_test_10_ignore=: 1 NB. Change this value to 0 to run this test
 test_flatten_test_10  =: monad define
-  Description=: '6 level nested array with null values'
+  Description=: '4 level nested array with null values'
 
   array   =. (<0),(<2),(<(<2 3),(<8),(<,<,100),(<0$00),<,<,<0$00),<_2
   expected=. 0 2 2 3 8 100 _2
