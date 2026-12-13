@@ -20,7 +20,7 @@ main=: {{
   end.
   load 'tools/generator/generate.ijs'
   slug=. > {. args
-  dir=. > {: 1 }. args , <''
+  dir=. > {. 1 }. args , <''
   bytes=. dir generate slug
   if. bytes -: _1 do.
     echo 'test generator: could not write ', testpath slug
