@@ -9,8 +9,8 @@ Exercism generators use, but everything inside a tag is plain J.
 From the repository root, in a terminal:
 
 ```
-jconsole tools/generator/run.ijs leap                 # writes exercises/practice/leap/test.ijs
-jconsole tools/generator/run.ijs leap path/to/dir     # reads path/to/dir/canonical-data.json only
+jconsole bin/test_generator.ijs leap                  # writes exercises/practice/leap/test.ijs
+jconsole bin/test_generator.ijs leap path/to/dir      # reads path/to/dir/canonical-data.json only
 ```
 
 Or in a J session:
@@ -70,13 +70,19 @@ Examples for `ability modifier for score 5 is -3` (dnd-character) and for
 | `argnames__t` | input field names (boxed) | `score` | `square` |
 | `argslit__t` | input values as J literals (boxed) | `5` | `0` |
 | `expectlit__t` | the whole expected value as a J literal (a string) | `_3` | the literal of the error object |
-| `expobject__t` | 1 when the expected value is an object | `0` | `1` |
 | `expnames__t` | for an object: its keys (boxed); empty otherwise | (empty) | `error` |
 | `expectlits__t` | for an object: one literal per key (boxed), parallel to `expnames__t`; empty otherwise | (empty) | `'square must be between 1 and 64'` |
-| `order__t` | the test's position in `tests`, from 1 (set when the template runs) | `3` | `8` |
+| `order__t` | the test's position in `tests`, from 1, counting all groups | `3` | `8` |
 | `iserror__t` | 1 when the expected value is an error | `0` | `1` |
 | `errmsg__t` | the canonical error message, or `''` | `''` | `square must be between 1 and 64` |
 | `uuid__t`, `input__t`, `expected__t`, ... | the remaining json fields, as decoded | | |
+
+Two verbs of `suite.ijs` can also be called from a template:
+
+| Verb | Does | Example |
+|---|---|---|
+| `isobject` | 1 when a decoded value is a json object | `{% if. isobject expected__t do. %}` |
+| `lit` | the J literal of a value | `{= lit 1 2 3 =}` writes `1 2 3` |
 
 JSON `null` decodes to `0$0`, the same value as an empty list `[]`, so a template
 cannot tell them apart. Where the difference matters for an exercise, the template
@@ -84,7 +90,7 @@ writer decides how to handle it.
 
 ## Helpers
 
-Defined in `tools/generator/template/template.ijs`; every template can call them.
+Defined in `tools/generator/helpers.ijs`; every template can call them.
 The examples assume `name` is `'dnd-character'` and `t` is its third test
 (`order__t` 3): property `modifier`, input `{"score": 5}`, expected value `-3`.
 
@@ -238,19 +244,24 @@ group's test is `test_ability_test_17`.
 ## Files
 
 ```
+bin/test_generator.ijs      command line: jconsole bin/test_generator.ijs <slug> [<dir>]
 tools/generator/
-  run.ijs                   command line: jconsole tools/generator/run.ijs <slug> [<dir>]
   generate.ijs              entry: context, generate 'slug', generated 'slug'
-  test_data.ijs             canonical-data.json -> boxed data
+  read_data.ijs             canonical-data.json -> boxed data (locale readdata)
   suite.ijs                 boxed data -> testsuite, test, input and expected locales
-  template/
-    template.ijs            the engine: loads tokenizer and compiler, runs templates (render), defines the helpers
+  helpers.ijs               the helpers templates call (locale jhelpers)
+  template/                 the engine; it knows nothing about Exercism
+    template.ijs            loads tokenizer and compiler, runs templates (render)
     tokenizer.ijs           template text -> tags and text (dyadic ;:)
     compiler.ijs            tags -> source of a J verb (compile)
     test/
-      run.ijs               jconsole tools/generator/template/test/run.ijs
+      run.ijs               jconsole tools/generator/template/test/run.ijs (exit 0 or 1)
       template_test.ijs
 exercises/practice/<slug>/
   .meta/template.ijs.tmpl   the template of that exercise
   test.ijs                  generated
 ```
+
+`generate.ijs` connects the engine to the rest: it sets `NAMES_jtemplate_`, the
+names of the testsuite a template gets (`suite`, `name`, `tests`, `groups`,
+`solutionfile`), and puts the `jhelpers` locale in the engine's path.

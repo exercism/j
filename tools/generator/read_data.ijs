@@ -1,5 +1,8 @@
-NB. Exercism test-data reader
+NB. read_data.ijs: reads canonical-data.json of an exercise and outputs its tests as boxed data
+NB. Entry point: test_data_readdata_
 require 'strings regex convert/pjson web/gethttp'
+
+cocurrent 'readdata'
 
 NB. validation
 NB. ____________________________________________________________________
@@ -39,7 +42,7 @@ NB. TODO: additional_cases=: valid_file @ hostpathsep @ (,&'/additional-test-cas
 
 NB. monad case: y is exercise slug. Returns the first hit of the git submodule, GitHub, or the configlet cache, in that order
 NB. dyad case : x is directory that contains a custom canonical-data.json, y is the exercise slug; Only x is tried, with no fallback
-read_data=:{{
+fetch_data=:{{
   if.     *@# r=. sm y do.
   elseif. *@# r=. gh y do. 
   elseif. *@# r=. cc y do. 
@@ -48,7 +51,7 @@ read_data=:{{
   end.
   r
   :
-  if. (0 e. $) x do. read_data y return. end.
+  if. (0 e. $) x do. fetch_data y return. end.
   if. *@# r=. fetch_local x , FILE do.
   else.
     ('Cannot locate canonical-data.json in ' , x) 13!:8 (48)
@@ -112,7 +115,7 @@ NB. entry points
 NB. ____________________________________________________________________
 
 load_exercise=:{{
-  data =. decode x read_data y
+  data =. decode x fetch_data y
   name =. ({::~ 1 ,~ [: i.&(<'exercise') {."1) data
   if. name -.@-: y do. 
     ('canonical-data.json is for exercise ''' , name , ''', expected ''' , y , '''') 13!:8 (3) 
@@ -131,3 +134,5 @@ test_data=:{{
   if. -. valid_slug slug do. ('Invalid exercise slug: ' , slug) 13!:8 (3) end.
   path load_exercise slug
 }}
+
+cocurrent 'base'
