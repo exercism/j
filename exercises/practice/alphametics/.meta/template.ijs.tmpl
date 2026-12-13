@@ -4,7 +4,7 @@ load {= solutionfile =}
    alphabetical order, e.g.  'BIL' ; 9 1 0  for 'I + BB == ILL'.
    A puzzle without a solution (null in the canonical data) returns  '' ; i.0 #}
 {% for_t. tests do. %}
-{% if. expobject__t do. %}
+{% if. isobject expected__t do. %}
 {% o =. /: expnames__t %}
 {% exp =. (quote ; o { expnames__t) , ' ; ' , ": ; o { expvals__t %}
 {% else. %}
@@ -12,7 +12,7 @@ load {= solutionfile =}
 {% end. %}
 {= ignoreline t =}
 {= testname t =}  =: monad define
-{= descriptionline t =}
+  {= descriptionline t =}
 
   assert ({= exp =}) -: {= asmonad t =}
 )
