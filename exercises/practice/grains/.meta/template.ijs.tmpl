@@ -9,7 +9,7 @@ load {= solutionfile =}
 {= testid t =}_expect=: 'domain error'
 {% end. %}
 {= testname t =}  =: monad define
-{= descriptionline t =}
+  {= descriptionline t =}
 
 {% if. iserror__t do. %}
   assert 0 -: {= asmonad t =}
