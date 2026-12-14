@@ -39,6 +39,8 @@ Three kinds of tag, as in Jinja:
 Jinja's `{{ }}` is replaced by `{= =}` so that `{{ }}`, a direct definition in J,
 can be written in a template as plain text, without escaping.
 Inside `{% %}` and `{= =}` a J string may contain `%}` or `=}`.
+A template runs as one J verb that collects its text in the local `out` and reads the testsuite
+from `y`: do not assign either name in a template.
 
 A line holding only a `{% %}` or `{# #}` tag disappears from the output,
 newline included; `{= =}` never removes a line:
