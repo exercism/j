@@ -1,26 +1,41 @@
-load 'tools/generator/test_class.ijs'
+NB. command line entry: writes the test file of one exercise from its template
+NB. Usage:  jconsole bin/test_generator.ijs <slug> [<dir>]
+NB.   slug  the exercise, e.g. leap
+NB.   dir   optional: a directory holding a custom canonical-data.json (only it is read)
+NB. Run it from the repository root. The exercise needs .meta/template.ijs.tmpl
+NB. Exits with 0 on success, 1 on failure. See tools/generator/README.md
 
-0 : 0 
-  Usage
-  jconsole bin/test_generator.ijs absolut-path-to-canonical-data-json
-  OR
-  jconsole bin/test_generator.ijs slug-on-problem-specs-github
+cocurrent 'base'
 
-  This script expects that the path `exercise/practice/{slug}` already exists
+NB. Reads the arguments, generates the test file and outputs the exit code
+main=: {{
+  args=. 2 }. ARGV
+  if. -. (# args) e. 1 2 do.
+    echo 'usage: jconsole ', (> 1 { ARGV), ' <slug> [<dir>]'
+    1 return.
+  end.
+  if. -. fexist 'tools/generator/generate.ijs' do.
+    echo 'test generator: run it from the repository root'
+    1 return.
+  end.
+  load 'tools/generator/generate.ijs'
+  slug=. > {. args
+  dir=. > {. 1 }. args , <''
+  bytes=. dir generate slug
+  if. bytes -: _1 do.
+    echo 'test generator: could not write ', testpath slug
+    1 return.
+  end.
+  echo 'wrote ', (testpath slug), ' (', (": bytes), ' bytes)'
+  0
+}}
+
+3 : 0 ''
+try.
+  code=. main ''
+catch.
+  echo 'test generator: ', 13!:12 ''
+  code=. 1
+end.
+exit code
 )
-
-0 : 0 
-  unicode characters are printed as `char_number { a.`
-  extended integers are not handled properly
-)
-
-main=: monad define
-  slug=: > _1 { ARGV
-  c=: slug conew 'testwriter'
-  path=: < 'exercises/practice/', slug , '/test.ijs'
-  tests__c 1!:2 path
-  exit 0
-)
-
-
-main''
