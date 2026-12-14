@@ -1,0 +1,16 @@
+load {= solutionfile =}
+{# numbers in hexadecimal, as bytes are usually written; one number is an atom, compared with = #}
+
+{% for_t. tests do. %}
+{% hex =. {{ ' ' joinstring ('16b' , hfd)&.> y }} %}
+{% in =. hex 0 {:: args__t %}
+{% res =. hex expected__t %}
+
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= ('integers';'expected') assignlines in;res =}
+  assert expected {= (1 = # expected__t) {:: '-:';'=' =} {= property__t =} {= in =}
+)
+{% end. %}

@@ -1,242 +1,263 @@
 load 'variable-length-quantity.ijs'
 
 
-variable_length_quantity_test_01_ignore=: 0
-test_variable_length_quantity_test_01  =: monad define
+encode_test_01_ignore=: 0
+test_encode_test_01  =: monad define
   Description=: 'zero'
 
-
-  NB. integers=. 16b0
-  NB. expected=. 16b0
-  assert 16b0 = encode 16b0
+  integers=. 16b0
+  expected=. 16b0
+  assert expected = encode 16b0
 )
 
-variable_length_quantity_test_02_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_02  =: monad define
+encode_test_02_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_02  =: monad define
   Description=: 'arbitrary single byte'
 
-
-  NB. integers=. 16b40
-  NB. expected=. 16b40
-  assert 16b40 = encode 16b40
+  integers=. 16b40
+  expected=. 16b40
+  assert expected = encode 16b40
 )
 
-variable_length_quantity_test_03_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_03  =: monad define
+encode_test_03_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_03  =: monad define
+  Description=: 'asymmetric single byte'
+
+  integers=. 16b53
+  expected=. 16b53
+  assert expected = encode 16b53
+)
+
+encode_test_04_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_04  =: monad define
   Description=: 'largest single byte'
 
-
-  NB. integers=. 16b7f
-  NB. expected=. 16b7f
-  assert 16b7f = encode 16b7f
+  integers=. 16b7f
+  expected=. 16b7f
+  assert expected = encode 16b7f
 )
 
-variable_length_quantity_test_04_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_04  =: monad define
+encode_test_05_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_05  =: monad define
   Description=: 'smallest double byte'
 
-
-  NB. integers=. 16b80
-  NB. expected=. 16b81 16b0
-  assert 16b81 16b0 -: encode 16b80
+  integers=. 16b80
+  expected=. 16b81 16b0
+  assert expected -: encode 16b80
 )
 
-variable_length_quantity_test_05_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_05  =: monad define
+encode_test_06_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_06  =: monad define
   Description=: 'arbitrary double byte'
 
-
-  NB. integers=. 16b2000
-  NB. expected=. 16bc0 16b0
-  assert 16bc0 16b0 -: encode 16b2000
+  integers=. 16b2000
+  expected=. 16bc0 16b0
+  assert expected -: encode 16b2000
 )
 
-variable_length_quantity_test_06_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_06  =: monad define
+encode_test_07_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_07  =: monad define
+  Description=: 'asymmetric double byte'
+
+  integers=. 16bad
+  expected=. 16b81 16b2d
+  assert expected -: encode 16bad
+)
+
+encode_test_08_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_08  =: monad define
   Description=: 'largest double byte'
 
-
-  NB. integers=. 16b3fff
-  NB. expected=. 16bff 16b7f
-  assert 16bff 16b7f -: encode 16b3fff
+  integers=. 16b3fff
+  expected=. 16bff 16b7f
+  assert expected -: encode 16b3fff
 )
 
-variable_length_quantity_test_07_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_07  =: monad define
+encode_test_09_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_09  =: monad define
   Description=: 'smallest triple byte'
 
-
-  NB. integers=. 16b4000
-  NB. expected=. 16b81 16b80 16b0
-  assert 16b81 16b80 16b0 -: encode 16b4000
+  integers=. 16b4000
+  expected=. 16b81 16b80 16b0
+  assert expected -: encode 16b4000
 )
 
-variable_length_quantity_test_08_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_08  =: monad define
+encode_test_10_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_10  =: monad define
   Description=: 'arbitrary triple byte'
 
-
-  NB. integers=. 16b100000
-  NB. expected=. 16bc0 16b80 16b0
-  assert 16bc0 16b80 16b0 -: encode 16b100000
+  integers=. 16b100000
+  expected=. 16bc0 16b80 16b0
+  assert expected -: encode 16b100000
 )
 
-variable_length_quantity_test_09_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_09  =: monad define
+encode_test_11_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_11  =: monad define
+  Description=: 'asymmetric triple byte'
+
+  integers=. 16b1d59c
+  expected=. 16b87 16bab 16b1c
+  assert expected -: encode 16b1d59c
+)
+
+encode_test_12_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_12  =: monad define
   Description=: 'largest triple byte'
 
-
-  NB. integers=. 16b1fffff
-  NB. expected=. 16bff 16bff 16b7f
-  assert 16bff 16bff 16b7f -: encode 16b1fffff
+  integers=. 16b1fffff
+  expected=. 16bff 16bff 16b7f
+  assert expected -: encode 16b1fffff
 )
 
-variable_length_quantity_test_10_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_10  =: monad define
+encode_test_13_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_13  =: monad define
   Description=: 'smallest quadruple byte'
 
-
-  NB. integers=. 16b200000
-  NB. expected=. 16b81 16b80 16b80 16b0
-  assert 16b81 16b80 16b80 16b0 -: encode 16b200000
+  integers=. 16b200000
+  expected=. 16b81 16b80 16b80 16b0
+  assert expected -: encode 16b200000
 )
 
-variable_length_quantity_test_11_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_11  =: monad define
+encode_test_14_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_14  =: monad define
   Description=: 'arbitrary quadruple byte'
 
-
-  NB. integers=. 16b8000000
-  NB. expected=. 16bc0 16b80 16b80 16b0
-  assert 16bc0 16b80 16b80 16b0 -: encode 16b8000000
+  integers=. 16b8000000
+  expected=. 16bc0 16b80 16b80 16b0
+  assert expected -: encode 16b8000000
 )
 
-variable_length_quantity_test_12_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_12  =: monad define
+encode_test_15_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_15  =: monad define
+  Description=: 'asymmetric quadruple byte'
+
+  integers=. 16b357704
+  expected=. 16b81 16bd5 16bee 16b4
+  assert expected -: encode 16b357704
+)
+
+encode_test_16_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_16  =: monad define
   Description=: 'largest quadruple byte'
 
-
-  NB. integers=. 16bfffffff
-  NB. expected=. 16bff 16bff 16bff 16b7f
-  assert 16bff 16bff 16bff 16b7f -: encode 16bfffffff
+  integers=. 16bfffffff
+  expected=. 16bff 16bff 16bff 16b7f
+  assert expected -: encode 16bfffffff
 )
 
-variable_length_quantity_test_13_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_13  =: monad define
+encode_test_17_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_17  =: monad define
   Description=: 'smallest quintuple byte'
 
-
-  NB. integers=. 16b10000000
-  NB. expected=. 16b81 16b80 16b80 16b80 16b0
-  assert 16b81 16b80 16b80 16b80 16b0 -: encode 16b10000000
+  integers=. 16b10000000
+  expected=. 16b81 16b80 16b80 16b80 16b0
+  assert expected -: encode 16b10000000
 )
 
-variable_length_quantity_test_14_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_14  =: monad define
+encode_test_18_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_18  =: monad define
   Description=: 'arbitrary quintuple byte'
 
-
-  NB. integers=. 16bff000000
-  NB. expected=. 16b8f 16bf8 16b80 16b80 16b0
-  assert 16b8f 16bf8 16b80 16b80 16b0 -: encode 16bff000000
+  integers=. 16bff000000
+  expected=. 16b8f 16bf8 16b80 16b80 16b0
+  assert expected -: encode 16bff000000
 )
 
-variable_length_quantity_test_15_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_15  =: monad define
+encode_test_19_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_19  =: monad define
+  Description=: 'asymmetric quintuple byte'
+
+  integers=. 16b86656105
+  expected=. 16b88 16bb3 16b95 16bc2 16b5
+  assert expected -: encode 16b86656105
+)
+
+encode_test_20_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_20  =: monad define
   Description=: 'maximum 32-bit integer input'
 
-
-  NB. integers=. 16bffffffff
-  NB. expected=. 16b8f 16bff 16bff 16bff 16b7f
-  assert 16b8f 16bff 16bff 16bff 16b7f -: encode 16bffffffff
+  integers=. 16bffffffff
+  expected=. 16b8f 16bff 16bff 16bff 16b7f
+  assert expected -: encode 16bffffffff
 )
 
-variable_length_quantity_test_16_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_16  =: monad define
+encode_test_21_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_21  =: monad define
   Description=: 'two single-byte values'
 
-
-  NB. integers=. 16b40 16b7f
-  NB. expected=. 16b40 16b7f
-  assert 16b40 16b7f -: encode 16b40 16b7f
+  integers=. 16b40 16b7f
+  expected=. 16b40 16b7f
+  assert expected -: encode 16b40 16b7f
 )
 
-variable_length_quantity_test_17_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_17  =: monad define
+encode_test_22_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_22  =: monad define
   Description=: 'two multi-byte values'
 
-
-  NB. integers=. 16b4000 16b123456
-  NB. expected=. 16b81 16b80 16b0 16bc8 16be8 16b56
-  assert 16b81 16b80 16b0 16bc8 16be8 16b56 -: encode 16b4000 16b123456
+  integers=. 16b4000 16b123456
+  expected=. 16b81 16b80 16b0 16bc8 16be8 16b56
+  assert expected -: encode 16b4000 16b123456
 )
 
-variable_length_quantity_test_18_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_18  =: monad define
+encode_test_23_ignore=: 1 NB. Change this value to 0 to run this test
+test_encode_test_23  =: monad define
   Description=: 'many multi-byte values'
 
-
-  NB. integers=. 16b2000 16b123456 16bfffffff 16b0 16b3fff 16b4000
-  NB. expected=. 16bc0 16b0 16bc8 16be8 16b56 16bff 16bff 16bff 16b7f 16b0 16bff 16b7f 16b81 16b80 16b0
-  assert 16bc0 16b0 16bc8 16be8 16b56 16bff 16bff 16bff 16b7f 16b0 16bff 16b7f 16b81 16b80 16b0 -: encode 16b2000 16b123456 16bfffffff 16b0 16b3fff 16b4000
+  integers=. 16b2000 16b123456 16bfffffff 16b0 16b3fff 16b4000
+  expected=. 16bc0 16b0 16bc8 16be8 16b56 16bff 16bff 16bff 16b7f 16b0 16bff 16b7f 16b81 16b80 16b0
+  assert expected -: encode 16b2000 16b123456 16bfffffff 16b0 16b3fff 16b4000
 )
 
-variable_length_quantity_test_19_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_19  =: monad define
+decode_test_24_ignore=: 1 NB. Change this value to 0 to run this test
+test_decode_test_24  =: monad define
   Description=: 'one byte'
 
-
-  NB. integers=. 16b7f
-  NB. expected=. 16b7f
-  assert 16b7f = decode 16b7f
+  integers=. 16b7f
+  expected=. 16b7f
+  assert expected = decode 16b7f
 )
 
-variable_length_quantity_test_20_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_20  =: monad define
+decode_test_25_ignore=: 1 NB. Change this value to 0 to run this test
+test_decode_test_25  =: monad define
   Description=: 'two bytes'
 
-
-  NB. integers=. 16bc0 16b0
-  NB. expected=. 16b2000
-  assert 16b2000 = decode 16bc0 16b0
+  integers=. 16bc0 16b0
+  expected=. 16b2000
+  assert expected = decode 16bc0 16b0
 )
 
-variable_length_quantity_test_21_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_21  =: monad define
+decode_test_26_ignore=: 1 NB. Change this value to 0 to run this test
+test_decode_test_26  =: monad define
   Description=: 'three bytes'
 
-
-  NB. integers=. 16bff 16bff 16b7f
-  NB. expected=. 16b1fffff
-  assert 16b1fffff = decode 16bff 16bff 16b7f
+  integers=. 16bff 16bff 16b7f
+  expected=. 16b1fffff
+  assert expected = decode 16bff 16bff 16b7f
 )
 
-variable_length_quantity_test_22_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_22  =: monad define
+decode_test_27_ignore=: 1 NB. Change this value to 0 to run this test
+test_decode_test_27  =: monad define
   Description=: 'four bytes'
 
-
-  NB. integers=. 16b81 16b80 16b80 16b0
-  NB. expected=. 16b200000
-  assert 16b200000 = decode 16b81 16b80 16b80 16b0
+  integers=. 16b81 16b80 16b80 16b0
+  expected=. 16b200000
+  assert expected = decode 16b81 16b80 16b80 16b0
 )
 
-variable_length_quantity_test_23_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_23  =: monad define
+decode_test_28_ignore=: 1 NB. Change this value to 0 to run this test
+test_decode_test_28  =: monad define
   Description=: 'maximum 32-bit integer'
 
-
-  NB. integers=. 16b8f 16bff 16bff 16bff 16b7f
-  NB. expected=. 16bffffffff
-  assert 16bffffffff = decode 16b8f 16bff 16bff 16bff 16b7f
+  integers=. 16b8f 16bff 16bff 16bff 16b7f
+  expected=. 16bffffffff
+  assert expected = decode 16b8f 16bff 16bff 16bff 16b7f
 )
 
-variable_length_quantity_test_24_ignore=: 1 NB. Change this value to 0 to run this test
-test_variable_length_quantity_test_24  =: monad define
+decode_test_29_ignore=: 1 NB. Change this value to 0 to run this test
+test_decode_test_29  =: monad define
   Description=: 'multiple values'
 
-
-  NB. integers=. 16bc0 16b0 16bc8 16be8 16b56 16bff 16bff 16bff 16b7f 16b0 16bff 16b7f 16b81 16b80 16b0
-  NB. expected=. 16b2000 16b123456 16bfffffff 16b0 16b3fff 16b4000
-  assert 16b2000 16b123456 16bfffffff 16b0 16b3fff 16b4000 -: decode 16bc0 16b0 16bc8 16be8 16b56 16bff 16bff 16bff 16b7f 16b0 16bff 16b7f 16b81 16b80 16b0
+  integers=. 16bc0 16b0 16bc8 16be8 16b56 16bff 16bff 16bff 16b7f 16b0 16bff 16b7f 16b81 16b80 16b0
+  expected=. 16b2000 16b123456 16bfffffff 16b0 16b3fff 16b4000
+  assert expected -: decode 16bc0 16b0 16bc8 16be8 16b56 16bff 16bff 16bff 16b7f 16b0 16bff 16b7f 16b81 16b80 16b0
 )
