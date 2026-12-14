@@ -101,7 +101,7 @@ The examples assume `name` is `'dnd-character'` and `t` is its third test
 ### The lines every test needs
 
 `y` is the test. Test names follow the track's format `test_<property>_test_<order>`:
-the property as in the canonical data and `order__t`, zero-padded.
+the property in snake_case and `order__t`, zero-padded.
 
 ```
 {= ignoreline t =}              modifier_test_03_ignore=: 1 NB. Change this value to 0 to run this test
