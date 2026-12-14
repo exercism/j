@@ -92,17 +92,22 @@ $ jconsole bin/test_generator.ijs <exercise-slug> path/to/dir
 
 ## Updating exercises
 
-To pull in new or changed test cases from [problem-specifications][problem-specifications-link], sync the exercise with configlet and regenerate its tests:
+To pull in new or changed test cases from [problem-specifications][problem-specifications-link], update the `problem-specifications` submodule, sync the exercise with configlet, and regenerate its tests:
 
 ```shell
+$ git submodule update --remote problem-specifications
 $ ./bin/configlet sync --update --tests include --exercise <exercise-slug>
 $ jconsole bin/test_generator.ijs <exercise-slug>
 ```
 
+Update the submodule first: the generator reads the canonical data from it, so if it is older than the data configlet synced `tests.toml` from, the new test cases are left out of `test.ijs`.
+Commit the submodule update along with the regenerated tests.
+
 To leave out a canonical test, set `include = false` for it in `.meta/tests.toml` and add a comment saying why.
 The generator skips excluded tests.
 
-Do not edit a generated `test.ijs` by hand; change the template and regenerate instead.
+If the exercise has a `.meta/template.ijs.tmpl`, its `test.ijs` is generated: do not edit it by hand; change the template and regenerate instead.
+Exercises without a template have a hand-written `test.ijs`, which is edited directly.
 
 ## Test generator
 
@@ -115,11 +120,11 @@ Run the generator from the repository root:
 $ jconsole bin/test_generator.ijs <exercise-slug>
 ```
 
-This writes `exercises/practice/<exercise-slug>/test.ijs` and prints a warning for every test that is missing its ignore line, `Description`, `assert`, or (for tests expecting an error) its `_expect` line.
+This writes `exercises/practice/<exercise-slug>/test.ijs` and prints a warning for every test that is missing its ignore line, its test verb, `Description`, `assert`, or (for tests expecting an error) its `_expect` line.
 
 The canonical data is read from the first of these that has it:
 
-1. a `problem-specifications` checkout at the repository root,
+1. the `problem-specifications` git submodule at the repository root (after cloning the track, fetch it with `git submodule update --init`),
 2. the [problem-specifications][problem-specifications-link] repository on GitHub,
 3. configlet's cached copy of problem-specifications.
 
