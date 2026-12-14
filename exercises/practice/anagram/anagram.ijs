@@ -1,3 +1,3 @@
 require 'general/unittest'
 
-findAnagrams=: 'You need to implement this verb.'13!:8 (55)
+find_anagrams=: 'You need to implement this verb.'13!:8 (55)
