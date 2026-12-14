@@ -6,13 +6,22 @@ cocurrent 'jsonobject'
 isobject=:  ((0 < L.) *. (2 = #@$))
 key_val=: <"1@|:
 NB. a value -> its J literal, as a person would write it:
-NB.   strings as quoted text, also UTF-8 ('it''s', ,'a')
+NB.   strings as quoted text, also UTF-8 ('it''s', ,'a'), control characters by name ('a',LF,'b')
 NB.   lists of strings with ; ('wink';'jump', ,<'wink')
 NB.   an empty list as ''
 NB.   anything else as 5!:6 writes it (1 2 3, 2 2$1 2 3 4)
 isstring=: (0 = L.) *. (2 = 3!:0) *. 1 >: #@$
+CTRL=: a. {~ i. 32
+ctrlname=: {{ ('LF';'CR';'TAB';'(' , (": a. i. y) , '{a.)') {::~ (LF,CR,TAB) i. y }}"0
+NB. y is a string; outputs its literal
+litstring=: {{
+  one=. ',' #~ (1 = #$y) *. 1 = #y                 NB. 'a' alone is an atom
+  if. -. +./ y e. CTRL do. one , quote y return. end.
+  runs=. (1 , 2 ~:/\ y e. CTRL) <;.1 , y          NB. control characters and text, alternating
+  one , ',' joinstring {{ if. +./ y e. CTRL do. ',' joinstring <"1 ctrlname y else. quote y end. }} each runs
+}}
 lit=: {{
-  if. isstring y do. (',' #~ (1 = #$y) *. 1 = #y) , quote y return. end.   NB. 'a' alone is an atom
+  if. isstring y do. litstring y return. end.
   if. (1 = #$y) *. 0 = #y do. '''''' return. end.
   if. (1 = #$y) *. (1 = L. y) *. *./ isstring&> y do.
     if. 1 = #y do. ',<' , lit 0 {:: y else. ';' joinstring lit each y end. return.
