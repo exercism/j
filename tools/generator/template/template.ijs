@@ -23,7 +23,7 @@ render=: {{ (3 : (compile x)) y }}
 NB. y is the template file
 NB. Outputs its text; a missing or blank file is an error
 readtemplate=: {{
-  t=. fread y
+  t=. freads y                NB. freads: CRLF -> LF, as git may check templates out with CRLF
   if. t -: _1 do. ('template not found: ',y) 13!:8 (48) end.
   if. 0 = # t -. WS do. ('template is empty: ',y) 13!:8 (3) end.
   t

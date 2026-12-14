@@ -90,24 +90,28 @@ get_cases=:{{
   group @: test_cases y
 }}
 
-NB. excluded tests
+NB. included tests
 NB. ____________________________________________________________________
 
-NB. retrieve the boxed uuids of the tests marked `include = false`
-excluded_tests=:{{
-  lines=. dltb each @: cutLF                NB. trimmed lines
-  tests=. <;.1~ '[' = {.@>                  NB. one box per [uuid] section
-  flags=. #~ (<'include = false')&e.S:1     NB. keep the excluded sections
-  uuid =. [: }.@}:L:0 {.@>                  NB. '[abc]' -> 'abc'
-  uuid @: flags @: tests @: lines :: (''"_) y
+NB. y is the text of tests.toml
+NB. Outputs the boxed uuids of its tests that are not marked `include = false`
+included_tests=:{{
+  lines=. dltb each cutLF y                 NB. trimmed lines
+  tests=. (<;.1~ '[' = {.@>) lines          NB. one box per [uuid] section
+  incl =. (#~ -.@((<'include = false')&e.)every) tests
+  (}.@}:@>@{.) each incl                    NB. '[abc]' -> 'abc'
 }}
 
-NB. dyad:  x is the boxed list of extracted test
+NB. x is the boxed list of extracted tests, y is the exercise slug
+NB. Keeps the tests tests.toml lists and does not exclude: a canonical case
+NB. missing from tests.toml has not been synced with configlet, so it is left out.
+NB. Without a tests.toml every test is kept.
 drop_excluded=:{{
-  toml  =. hostpathsep 'exercises/practice/' , y , '/.meta/tests.toml'
-  excl  =. excluded_tests freads toml        NB. if the file is missing nothing is excluded
-  uuid  =. ({:"1 {~ [: i.&(<'uuid') {."1)
-  keep  =. (#~ uuid every -.@e. excl"_)each
+  toml=. freads hostpathsep 'exercises/practice/' , y , '/.meta/tests.toml'
+  if. toml -: _1 do. x return. end.
+  incl=. included_tests toml
+  uuid=. ({:"1 {~ [: i.&(<'uuid') {."1)
+  keep=. (#~ uuid every e. incl"_)each
   (#~ 0 < #every) keep x
 }}
 
