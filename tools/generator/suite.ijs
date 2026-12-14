@@ -7,7 +7,7 @@ isobject=:  ((0 < L.) *. (2 = #@$))
 key_val=: <"1@|:
 NB. a value -> its J literal, as a person would write it:
 NB.   strings as quoted text, also UTF-8 ('it''s', ,'a'), control characters by name ('a',LF,'b')
-NB.   lists of strings with ; ('wink';'jump', ,<'wink')
+NB.   lists of strings with ; ('wink';'jump', 'a';(,'b'), ,<'wink')
 NB.   an empty list as ''
 NB.   anything else as 5!:6 writes it (1 2 3, 2 2$1 2 3 4)
 isstring=: (0 = L.) *. (2 = 3!:0) *. 1 >: #@$
@@ -20,11 +20,14 @@ litstring=: {{
   runs=. (1 , 2 ~:/\ y e. CTRL) <;.1 , y          NB. control characters and text, alternating
   one , ',' joinstring {{ if. +./ y e. CTRL do. ',' joinstring <"1 ctrlname y else. quote y end. }} each runs
 }}
+NB. y is a string; outputs its literal as an item of a ; list
+NB. ,'a' or 'a',LF are parenthesized: 'x';,'a';'b' would read as 'x';,('a';'b')
+lititem=: {{ if. (quote y) -: l=. litstring y do. l else. '(' , l , ')' end. }}
 lit=: {{
   if. isstring y do. litstring y return. end.
   if. (1 = #$y) *. 0 = #y do. '''''' return. end.
   if. (1 = #$y) *. (1 = L. y) *. *./ isstring&> y do.
-    if. 1 = #y do. ',<' , lit 0 {:: y else. ';' joinstring lit each y end. return.
+    if. 1 = #y do. ',<' , lit 0 {:: y else. ';' joinstring lititem each y end. return.
   end.
   5!:6 <'y'
 }}
