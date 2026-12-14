@@ -51,8 +51,8 @@ test_collatz_conjecture_test_05  =: monad define
 
 
   NB. number   =. 0
-  NB. expected =. 0 NB. error=. 'Only positive integers are allowed: domain'
-  assert 0 -: steps 0
+  NB. expected =. _1 NB. error=. 'Only positive integers are allowed: domain'
+  assert _1 -: steps 0
 )
 
 collatz_conjecture_test_06_ignore=: 1 NB. Change this value to 0 to run this test
@@ -62,7 +62,7 @@ test_collatz_conjecture_test_06  =: monad define
 
 
   NB. number   =. _15
-  NB. expected =. 0  NB. error=. 'Only positive integers are allowed: domain'
-  assert 0 -: steps _15
+  NB. expected =. _1 NB. error=. 'Only positive integers are allowed: domain'
+  assert _1 -: steps _15
 )
 
