@@ -20,10 +20,10 @@ NB. _____________________________________________________________________
 NB. y is the test in all of them; none adds indentation
 
 
-NB. Outputs the base of the test's names: leap_year_test_04
-testid  =: {{ (snake property__y) , '_test_' , pad2 order__y }}
+NB. Outputs the base of the test's names, the property as in the canonical data: leapYear_test_04
+testid  =: {{ property__y , '_test_' , pad2 order__y }}
 
-NB. Outputs the name of the test verb: test_leap_year_test_04
+NB. Outputs the name of the test verb: test_leapYear_test_04
 testname=: 'test_' , testid
 
 NB. Outputs the ignore line

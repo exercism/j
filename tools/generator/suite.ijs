@@ -5,7 +5,20 @@ cocurrent 'jsonobject'
 
 isobject=:  ((0 < L.) *. (2 = #@$))
 key_val=: <"1@|:
-lit=: {{ 5!:6 <'y' }}      NB. a value -> its J literal: 1 2 3 -> '1 2 3'
+NB. a value -> its J literal, as a person would write it:
+NB.   strings as quoted text, also UTF-8 ('it''s', ,'a')
+NB.   lists of strings with ; ('wink';'jump', ,<'wink')
+NB.   an empty list as ''
+NB.   anything else as 5!:6 writes it (1 2 3, 2 2$1 2 3 4)
+isstring=: (0 = L.) *. (2 = 3!:0) *. 1 >: #@$
+lit=: {{
+  if. isstring y do. (',' #~ (1 = #$y) *. 1 = #y) , quote y return. end.   NB. 'a' alone is an atom
+  if. (1 = #$y) *. 0 = #y do. '''''' return. end.
+  if. (1 = #$y) *. (1 = L. y) *. *./ isstring&> y do.
+    if. 1 = #y do. ',<' , lit 0 {:: y else. ';' joinstring lit each y end. return.
+  end.
+  5!:6 <'y'
+}}
 
 cocurrent 'input'
 coinsert 'jsonobject'
@@ -47,7 +60,7 @@ cocurrent 'test'
 create=: {{
   t=. |:y
   ({.t)=: {:t
-  descriptionlit=: 5!:6 <'description' 
+  descriptionlit=: lit_jsonobject_ description
   i=: input conew 'input'
   e=: expected conew 'expected'
   coinsert i , e
