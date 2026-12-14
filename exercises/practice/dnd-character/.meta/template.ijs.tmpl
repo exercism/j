@@ -1,0 +1,62 @@
+load {= solutionfile =}
+
+before_all=: monad define
+  ability_within_range=: 3 {{ >:&u *. <:&v }} 18
+  0
+)
+{# ability modifier: the solution names the verb modifier_character_ #}
+{% for_t. 0 {:: groups do. %}
+
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= assignlines t =}
+  assert expected -: {= 'modifier_character_' asmonad t =}
+)
+{% end. %}
+{# random ability is within range #}
+{% for_t. 1 {:: groups do. %}
+
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+  assert ability_within_range ability_character_ ''
+)
+{% end. %}
+{# random character is valid #}
+{% for_t. 2 {:: groups do. %}
+
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+  c=. '' conew 'character'
+
+  assert ability_within_range STRENGTH__c
+  assert ability_within_range DEXTERITY__c
+  assert ability_within_range CONSTITUTION__c
+  assert ability_within_range INTELLIGENCE__c
+  assert ability_within_range WISDOM__c
+  assert ability_within_range CHARISMA__c
+  assert HITPOINTS__c = 10 + modifier_character_ CONSTITUTION__c
+)
+{% end. %}
+{# each ability is only calculated once (the strength-only case is excluded in tests.toml) #}
+{% for_t. 3 {:: groups do. %}
+
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+  c=. '' conew 'character'
+
+  assert STRENGTH__c = STRENGTH__c
+  assert DEXTERITY__c = DEXTERITY__c
+  assert CONSTITUTION__c = CONSTITUTION__c
+  assert INTELLIGENCE__c = INTELLIGENCE__c
+  assert WISDOM__c = WISDOM__c
+  assert CHARISMA__c = CHARISMA__c
+)
+{% end. %}

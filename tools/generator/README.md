@@ -64,21 +64,21 @@ NB. {= description__t =}        ->  NB. ability modifier for score 5 is -3
 Each field of the test's json becomes a name; the generator adds the `*lit` names
 (J literals, ready to be written into the test file) and a few derived ones.
 Examples for `ability modifier for score 5 is -3` (dnd-character) and for
-`square 0 is invalid` (grains, an error):
+`zero is an error` (collatz-conjecture, an error):
 
-| Name | Contains | dnd-character | grains (error) |
+| Name | Contains | dnd-character | collatz-conjecture (error) |
 |---|---|---|---|
-| `description__t` | the description, as a string | `ability modifier for score 5 is -3` | `square 0 is invalid` |
-| `descriptionlit__t` | the description as a J literal: quoted, `'` doubled | `'ability modifier for score 5 is -3'` | `'square 0 is invalid'` |
-| `property__t` | the property, as in the json (camelCase) | `modifier` | `square` |
-| `argnames__t` | input field names (boxed) | `score` | `square` |
+| `description__t` | the description, as a string | `ability modifier for score 5 is -3` | `zero is an error` |
+| `descriptionlit__t` | the description as a J literal: quoted, `'` doubled | `'ability modifier for score 5 is -3'` | `'zero is an error'` |
+| `property__t` | the property, as in the json (camelCase) | `modifier` | `steps` |
+| `argnames__t` | input field names (boxed) | `score` | `number` |
 | `argslit__t` | input values as J literals (boxed) | `5` | `0` |
 | `expectlit__t` | the whole expected value as a J literal (a string) | `_3` | the literal of the error object |
 | `expnames__t` | for an object: its keys (boxed); empty otherwise | (empty) | `error` |
-| `expectlits__t` | for an object: one literal per key (boxed), parallel to `expnames__t`; empty otherwise | (empty) | `'square must be between 1 and 64'` |
-| `order__t` | the test's position in `tests`, from 1, counting all groups | `3` | `8` |
+| `expectlits__t` | for an object: one literal per key (boxed), parallel to `expnames__t`; empty otherwise | (empty) | `'Only positive integers are allowed'` |
+| `order__t` | the test's position in `tests`, from 1, counting all groups | `3` | `5` |
 | `iserror__t` | 1 when the expected value is an error | `0` | `1` |
-| `errmsg__t` | the canonical error message, or `''` | `''` | `square must be between 1 and 64` |
+| `errmsg__t` | the canonical error message, or `''` | `''` | `Only positive integers are allowed` |
 | `uuid__t`, `input__t`, `expected__t`, ... | the remaining json fields, as decoded | | |
 
 Two verbs of `suite.ijs` can also be called from a template:
@@ -184,11 +184,12 @@ For values the template builds itself, give the names as `x` and the J literals 
 
 ### A test that expects an error
 
-The test needs an `_expect` line and calls the verb without `assert`. From the grains
-template:
+The test needs an `_expect` line and calls the verb without `assert`. From the
+collatz-conjecture template:
 
 ```
 {% for_t. tests do. %}
+
 {= ignoreline t =}
 {% if. iserror__t do. %}
 {= testid t =}_expect=: 'domain error'
@@ -196,25 +197,26 @@ template:
 {= testname t =}  =: monad define
   {= descriptionline t =}
 
+{= assignlines t =}
 {% if. iserror__t do. %}
   {= asmonad t =}
 {% else. %}
-  assert {= expectlit__t =} -: {= asmonad t =}
+  assert expected -: {= asmonad t =}
 {% end. %}
 )
-
 {% end. %}
 ```
 
-For `square 0 is invalid` this writes:
+For `zero is an error` this writes:
 
 ```j
-square_test_08_ignore=: 1 NB. Change this value to 0 to run this test
-square_test_08_expect=: 'domain error'
-test_square_test_08  =: monad define
-  Description=: 'square 0 is invalid'
+steps_test_05_ignore=: 1 NB. Change this value to 0 to run this test
+steps_test_05_expect=: 'domain error'
+test_steps_test_05  =: monad define
+  Description=: 'zero is an error'
 
-  square 0
+  number=. 0
+  steps 0
 )
 ```
 
