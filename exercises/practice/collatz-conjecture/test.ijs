@@ -42,8 +42,9 @@ steps_test_05_expect=: 'domain error'
 test_steps_test_05  =: monad define
   Description=: 'zero is an error'
 
-  number=. 0
-  steps 0
+  number  =. 0
+  expected=. _1
+  assert expected -: steps 0
 )
 
 steps_test_06_ignore=: 1 NB. Change this value to 0 to run this test
@@ -51,6 +52,7 @@ steps_test_06_expect=: 'domain error'
 test_steps_test_06  =: monad define
   Description=: 'negative value is an error'
 
-  number=. _15
-  steps _15
+  number  =. _15
+  expected=. _1
+  assert expected -: steps _15
 )
