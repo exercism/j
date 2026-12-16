@@ -1,0 +1,20 @@
+load {= solutionfile =}
+
+{% for_t. tests do. %}
+
+{= ignoreline t =}
+{% if. iserror__t do. %}
+{= testid t =}_expect=: 'domain error'
+{% end. %}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{% if. iserror__t do. %}
+{# a solution may stop with a domain error or return _1 #}
+{= (argnames__t , <'expected') assignlines argslit__t , <'_1' =}
+{% else. %}
+{= assignlines t =}
+{% end. %}
+  assert expected -: {= asmonad t =}
+)
+{% end. %}

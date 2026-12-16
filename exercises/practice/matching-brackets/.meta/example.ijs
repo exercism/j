@@ -4,4 +4,4 @@ find_pair  =: '{}'&-: +. '[]'&-: +. '()'&-:
 index_pairs=: [: (, >:)@I. find_pair"1@:pairwise
 remove_pair=: {~ i.@# -. index_pairs
 
-isPaired   =: '' -: remove_pair^:_ @: clean_input
+is_paired   =: '' -: remove_pair^:_ @: clean_input
