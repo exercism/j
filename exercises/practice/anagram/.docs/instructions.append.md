@@ -13,7 +13,7 @@ Your verb will be called like this:
   target     =. 'stone'
   candidates =. 'stone' ; 'tones' ; 'banana' ; 'tons' ; 'notes' ; 'Seton'
   
-  subject findAnagrams candidates
+  subject find_anagrams candidates
 ```
 
 ## Output

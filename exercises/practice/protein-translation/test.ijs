@@ -237,6 +237,15 @@ test_proteins_test_26  =: monad define
 
 proteins_test_27_ignore=: 1 NB. Change this value to 0 to run this test
 test_proteins_test_27  =: monad define
+  Description=: 'Sequence of two non-STOP codons does not translate to a STOP codon'
+
+  strand  =. 'AUGAUG'
+  expected=. 'Methionine';'Methionine'
+  assert expected -: proteins 'AUGAUG'
+)
+
+proteins_test_28_ignore=: 1 NB. Change this value to 0 to run this test
+test_proteins_test_28  =: monad define
   Description=: 'Incomplete RNA sequence can translate if valid until a STOP codon'
 
   strand  =. 'UUCUUCUAAUGGU'

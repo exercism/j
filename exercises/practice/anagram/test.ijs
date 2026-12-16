@@ -1,154 +1,172 @@
 load 'anagram.ijs'
 
 
-anagram_test_01_ignore=: 0
-test_anagram_test_01  =: monad define
+find_anagrams_test_01_ignore=: 0
+test_find_anagrams_test_01  =: monad define
   Description=: 'no matches'
-  
-  NB. subject    =. 'diaper'
-  NB. candidates =. 'hello';'world';'zombies';'pants'
-  NB. expected   =. ''
-  assert '' -: 'diaper' findAnagrams 'hello';'world';'zombies';'pants'
+
+  subject   =. 'diaper'
+  candidates=. 'hello';'world';'zombies';'pants'
+  expected  =. ''
+  assert expected -: ('diaper') find_anagrams 'hello';'world';'zombies';'pants'
 )
 
-anagram_test_02_ignore=: 1 NB. Change this value to 0 to run this test
-test_anagram_test_02  =: monad define
+find_anagrams_test_02_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_02  =: monad define
   Description=: 'detects two anagrams'
-  
-  NB. subject    =. 'solemn'
-  NB. candidates =. 'lemons';'cherry';'melons'
-  NB. expected   =. 'lemons';'melons'
-  assert ('lemons';'melons') -: 'solemn' findAnagrams 'lemons';'cherry';'melons'
+
+  subject   =. 'solemn'
+  candidates=. 'lemons';'cherry';'melons'
+  expected  =. 'lemons';'melons'
+  assert expected -: ('solemn') find_anagrams 'lemons';'cherry';'melons'
 )
 
-anagram_test_03_ignore=: 1 NB. Change this value to 0 to run this test
-test_anagram_test_03  =: monad define
+find_anagrams_test_03_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_03  =: monad define
   Description=: 'does not detect anagram subsets'
-  
-  NB. subject    =. 'good'
-  NB. candidates =. 'dog';'goody'
-  NB. expected   =. ''
-  assert '' -: 'good' findAnagrams 'dog';'goody'
+
+  subject   =. 'good'
+  candidates=. 'dog';'goody'
+  expected  =. ''
+  assert expected -: ('good') find_anagrams 'dog';'goody'
 )
 
-anagram_test_04_ignore=: 1 NB. Change this value to 0 to run this test
-test_anagram_test_04  =: monad define
+find_anagrams_test_04_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_04  =: monad define
   Description=: 'detects anagram'
-  
-  NB. subject    =. 'listen'
-  NB. candidates =. 'enlists';'google';'inlets';'banana'
-  NB. expected   =. ,<'inlets'
-  assert (,<'inlets') -: 'listen' findAnagrams 'enlists';'google';'inlets';'banana'
+
+  subject   =. 'listen'
+  candidates=. 'enlists';'google';'inlets';'banana'
+  expected  =. ,<'inlets'
+  assert expected -: ('listen') find_anagrams 'enlists';'google';'inlets';'banana'
 )
 
-anagram_test_05_ignore=: 1 NB. Change this value to 0 to run this test
-test_anagram_test_05  =: monad define
+find_anagrams_test_05_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_05  =: monad define
   Description=: 'detects three anagrams'
-  
-  NB. subject    =. 'allergy'
-  NB. candidates =. 'gallery';'ballerina';'regally';'clergy';'largely';'leading'
-  NB. expected   =. 'gallery';'regally';'largely'
-  assert ('gallery';'regally';'largely') -: 'allergy' findAnagrams 'gallery';'ballerina';'regally';'clergy';'largely';'leading'
+
+  subject   =. 'allergy'
+  candidates=. 'gallery';'ballerina';'regally';'clergy';'largely';'leading'
+  expected  =. 'gallery';'regally';'largely'
+  assert expected -: ('allergy') find_anagrams 'gallery';'ballerina';'regally';'clergy';'largely';'leading'
 )
 
-anagram_test_06_ignore=: 1 NB. Change this value to 0 to run this test
-test_anagram_test_06  =: monad define
+find_anagrams_test_06_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_06  =: monad define
   Description=: 'detects multiple anagrams with different case'
-  
-  NB. subject    =. 'nose'
-  NB. candidates =. 'Eons';'ONES'
-  NB. expected   =. 'Eons';'ONES'
-  assert ('Eons';'ONES') -: 'nose' findAnagrams 'Eons';'ONES'
+
+  subject   =. 'nose'
+  candidates=. 'Eons';'ONES'
+  expected  =. 'Eons';'ONES'
+  assert expected -: ('nose') find_anagrams 'Eons';'ONES'
 )
 
-anagram_test_07_ignore=: 1 NB. Change this value to 0 to run this test
-test_anagram_test_07  =: monad define
+find_anagrams_test_07_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_07  =: monad define
   Description=: 'does not detect non-anagrams with identical checksum'
-  
-  NB. subject    =. 'mass'
-  NB. candidates =. ,<'last'
-  NB. expected   =. ''
-  assert '' -: 'mass' findAnagrams ,<'last'
+
+  subject   =. 'mass'
+  candidates=. ,<'last'
+  expected  =. ''
+  assert expected -: ('mass') find_anagrams ,<'last'
 )
 
-anagram_test_08_ignore=: 1 NB. Change this value to 0 to run this test
-test_anagram_test_08  =: monad define
+find_anagrams_test_08_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_08  =: monad define
   Description=: 'detects anagrams case-insensitively'
-  
-  NB. subject    =. 'Orchestra'
-  NB. candidates =. 'cashregister';'Carthorse';'radishes'
-  NB. expected   =.  ,<'Carthorse'
-  assert (,<'Carthorse') -: 'Orchestra' findAnagrams 'cashregister';'Carthorse';'radishes'
+
+  subject   =. 'Orchestra'
+  candidates=. 'cashregister';'Carthorse';'radishes'
+  expected  =. ,<'Carthorse'
+  assert expected -: ('Orchestra') find_anagrams 'cashregister';'Carthorse';'radishes'
 )
 
-anagram_test_09_ignore=: 1 NB. Change this value to 0 to run this test
-test_anagram_test_09  =: monad define
+find_anagrams_test_09_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_09  =: monad define
   Description=: 'detects anagrams using case-insensitive subject'
-  
-  NB. subject    =. 'Orchestra'
-  NB. candidates =. 'cashregister';'carthorse';'radishes'
-  NB. expected   =.  ,<'carthorse'
-  assert (,<'carthorse') -: 'Orchestra' findAnagrams 'cashregister';'carthorse';'radishes'
+
+  subject   =. 'Orchestra'
+  candidates=. 'cashregister';'carthorse';'radishes'
+  expected  =. ,<'carthorse'
+  assert expected -: ('Orchestra') find_anagrams 'cashregister';'carthorse';'radishes'
 )
 
-anagram_test_10_ignore=: 1 NB. Change this value to 0 to run this test
-test_anagram_test_10  =: monad define
+find_anagrams_test_10_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_10  =: monad define
   Description=: 'detects anagrams using case-insensitive possible matches'
-  
-  NB. subject    =. 'orchestra'
-  NB. candidates =. 'cashregister';'Carthorse';'radishes'
-  NB. expected   =.  ,<'Carthorse'
-  assert (,<'Carthorse') -: 'orchestra' findAnagrams 'cashregister';'Carthorse';'radishes'
+
+  subject   =. 'orchestra'
+  candidates=. 'cashregister';'Carthorse';'radishes'
+  expected  =. ,<'Carthorse'
+  assert expected -: ('orchestra') find_anagrams 'cashregister';'Carthorse';'radishes'
 )
 
-anagram_test_11_ignore=: 1 NB. Change this value to 0 to run this test
-test_anagram_test_11  =: monad define
+find_anagrams_test_11_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_11  =: monad define
   Description=: 'does not detect an anagram if the original word is repeated'
-  
-  NB. subject    =. 'go'
-  NB. candidates =. ,<'goGoGO'
-  NB. expected   =. ''
-  assert '' -: 'go' findAnagrams ,<'goGoGO'
+
+  subject   =. 'go'
+  candidates=. ,<'goGoGO'
+  expected  =. ''
+  assert expected -: ('go') find_anagrams ,<'goGoGO'
 )
 
-anagram_test_12_ignore=: 1 NB. Change this value to 0 to run this test
-test_anagram_test_12  =: monad define
+find_anagrams_test_12_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_12  =: monad define
   Description=: 'anagrams must use all letters exactly once'
-  
-  NB. subject    =. 'tapper'
-  NB. candidates =. ,<'patter'
-  NB. expected   =. ''
-  assert '' -: 'tapper' findAnagrams ,<'patter'
+
+  subject   =. 'tapper'
+  candidates=. ,<'patter'
+  expected  =. ''
+  assert expected -: ('tapper') find_anagrams ,<'patter'
 )
 
-anagram_test_13_ignore=: 1 NB. Change this value to 0 to run this test
-test_anagram_test_13  =: monad define
+find_anagrams_test_13_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_13  =: monad define
+  Description=: 'words are not anagrams of themselves'
+
+  subject   =. 'BANANA'
+  candidates=. ,<'BANANA'
+  expected  =. ''
+  assert expected -: ('BANANA') find_anagrams ,<'BANANA'
+)
+
+find_anagrams_test_14_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_14  =: monad define
+  Description=: 'words are not anagrams of themselves even if letter case is partially different'
+
+  subject   =. 'BANANA'
+  candidates=. ,<'Banana'
+  expected  =. ''
+  assert expected -: ('BANANA') find_anagrams ,<'Banana'
+)
+
+find_anagrams_test_15_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_15  =: monad define
   Description=: 'words are not anagrams of themselves even if letter case is completely different'
-  
-  NB. subject    =. 'BANANA'
-  NB. candidates =. ,<'banana'
-  NB. expected   =. ''
-  assert '' -: 'BANANA' findAnagrams ,<'banana'
+
+  subject   =. 'BANANA'
+  candidates=. ,<'banana'
+  expected  =. ''
+  assert expected -: ('BANANA') find_anagrams ,<'banana'
 )
 
-anagram_test_14_ignore=: 1 NB. Change this value to 0 to run this test
-test_anagram_test_14  =: monad define
+find_anagrams_test_16_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_16  =: monad define
   Description=: 'words other than themselves can be anagrams'
-  
-  NB. subject    =. 'LISTEN'
-  NB. candidates =. 'LISTEN';'Silent'
-  NB. expected   =.  ,<'Silent'
-  assert  (,<'Silent') -:  'LISTEN' findAnagrams 'LISTEN';'Silent'
+
+  subject   =. 'LISTEN'
+  candidates=. 'LISTEN';'Silent'
+  expected  =. ,<'Silent'
+  assert expected -: ('LISTEN') find_anagrams 'LISTEN';'Silent'
 )
 
-
-anagram_test_15_ignore=: 1 NB. Change this value to 0 to run this test
-test_anagram_test_15  =: monad define
+find_anagrams_test_17_ignore=: 1 NB. Change this value to 0 to run this test
+test_find_anagrams_test_17  =: monad define
   Description=: 'different characters may have the same bytes'
-  
-  NB. subject    =. 'a⬂'
-  NB. candidates =. '€a'
-  NB. expected   =. ''
-  assert '' -: 'a⬂' findAnagrams '€a'
-)
 
+  subject   =. 'a⬂'
+  candidates=. ,<'€a'
+  expected  =. ''
+  assert expected -: ('a⬂') find_anagrams ,<'€a'
+)
