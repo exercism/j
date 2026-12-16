@@ -1,0 +1,12 @@
+load {= solutionfile =}
+
+{% for_t. tests do. %}
+
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= assignlines t =}
+  assert expected -: {= 'is_paired' asmonad t =}
+)
+{% end. %}
