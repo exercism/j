@@ -449,6 +449,121 @@
       "uuid": "ee1b92af-d313-483b-8535-dfde2e1b7a44",
       "slug": "basics-1",
       "name": "Basics 1"
+    },
+    {
+      "uuid": "198387f5-8c41-4675-9898-5b95ad1be6eb",
+      "slug": "numbers",
+      "name": "Numbers"
+    },
+    {
+      "uuid": "5bd50aa6-2ce8-49a6-867c-b1ff8db38927",
+      "slug": "arrays",
+      "name": "Arrays"
+    },
+    {
+      "uuid": "54e5c3b9-1234-47c7-a0cb-5b1b914f77c1",
+      "slug": "booleans",
+      "name": "Booleans"
+    },
+    {
+      "uuid": "c06753e2-0ce6-4690-a9a7-a9c69502215f",
+      "slug": "adverbs",
+      "name": "Adverbs"
+    },
+    {
+      "uuid": "c96826c6-fe8d-47f7-b884-85c41018d8ed",
+      "slug": "power",
+      "name": "Power"
+    },
+    {
+      "uuid": "5f40e96d-e2ad-4cd7-8465-c490902f3e6f",
+      "slug": "characters",
+      "name": "Characters"
+    },
+    {
+      "uuid": "0c1ad868-50d9-4d73-b8cd-7fe36aa1757e",
+      "slug": "searching",
+      "name": "Searching"
+    },
+    {
+      "uuid": "8d5c478c-2ec3-49c2-ad30-680d944267c9",
+      "slug": "boxes",
+      "name": "Boxes"
+    },
+    {
+      "uuid": "372bffa3-d15f-42df-8618-46d4c68a399c",
+      "slug": "trains",
+      "name": "Trains"
+    },
+    {
+      "uuid": "eeada74a-7b77-45d9-ab24-7eb747fb6d28",
+      "slug": "uniques",
+      "name": "Uniques"
+    },
+    {
+      "uuid": "d23c8148-3b48-4488-b8d7-e3294e6edb91",
+      "slug": "sorting",
+      "name": "Sorting"
+    },
+    {
+      "uuid": "854a91d8-744f-4782-83e1-a0980cf7e1e0",
+      "slug": "verb-rank",
+      "name": "Verb rank"
+    },
+    {
+      "uuid": "dcc1bf4c-e0b8-4f4f-9dc5-a1de2405136e",
+      "slug": "windows",
+      "name": "Windows"
+    },
+    {
+      "uuid": "4ed80ac4-f597-4e79-9ab2-c1ed723eaa21",
+      "slug": "key",
+      "name": "Key"
+    },
+    {
+      "uuid": "8f7a3033-adab-48c8-ab2b-1904a32863be",
+      "slug": "cut",
+      "name": "Cut"
+    },
+    {
+      "uuid": "05da8078-ee3c-4a40-aeb5-ec6109d2ec0d",
+      "slug": "compose",
+      "name": "Composing verbs"
+    },
+    {
+      "uuid": "5222bc02-85da-4677-a786-07c96bffc6d4",
+      "slug": "bases",
+      "name": "Bases"
+    },
+    {
+      "uuid": "e3987ac2-3f0c-4038-a992-85c9a88d6331",
+      "slug": "amend",
+      "name": "Amend"
+    },
+    {
+      "uuid": "ad1ccb08-e808-4e93-8430-0547af2f3ca2",
+      "slug": "agenda",
+      "name": "Agenda"
+    },
+    {
+      "uuid": "1467432f-14e4-4b82-8031-2ec3738ef3d9",
+      "slug": "control-structures",
+      "name": "Control structures"
+    },
+    {
+      "uuid": "be1a50b7-5268-4140-abaa-22d6ae2f1a09",
+      "slug": "errors",
+      "name": "Errors"
+    },
+    {
+      "uuid": "e449d6df-0f5f-45af-baa2-39194eddb828",
+      "slug": "locales",
+      "name": "Locales"
+    },
+    {
+      "uuid": "97f34d17-dde8-49fc-9e1b-1ef3ecfd11d1",
+      "slug": "boxes-2",
+      "name": "Boxes 2"
     }
   ],
   "key_features": [

@@ -1,0 +1,6 @@
+{
+  "authors": [
+    "eNascimento178"
+  ],
+  "blurb": "A box wraps any array into an atom, so one list can hold items of different types and shapes."
+}

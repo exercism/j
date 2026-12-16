@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://www.jsoftware.com/help/learning/01.htm",
+    "description": "Learning J: Basics"
+  },
+  {
+    "url": "https://www.jsoftware.com/help/primer/order_of_eval.htm",
+    "description": "J Primer: Order of evaluation"
+  },
+  {
+    "url": "https://www.jsoftware.com/help/primer/verb_definition.htm",
+    "description": "J Primer: Verb definition (uses the older `3 : 0` form)"
+  },
+  {
+    "url": "https://www.jsoftware.com/help/dictionary/vocabul.htm",
+    "description": "J Vocabulary: all the primitives on one page"
+  }
+]

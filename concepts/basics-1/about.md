@@ -1,61 +1,129 @@
-# About Basics 1
-J is a programming language that originated in the early 1990s, designed by Kenneth E. Iverson and Roger Hui as a successor to APL. It uses only ASCII characters, making it more accessible while retaining the power of its predecessor.
+# About
+
+J is an array programming language designed by Kenneth E. Iverson and Roger Hui in the early 1990s as a successor to APL.
+It borrows its terms from grammar: data are **nouns**, functions are **verbs**, and a line of code is a **sentence**.
+
+In the examples, lines indented by three spaces are typed by you, and the lines below them are J's reply.
 
 ## Comments
-Comments are marked by the `NB.` symbol, which stands for “Nota Bene,” a Latin phrase that means “note well.” Comments can provide context, describe the purpose of code, or leave instructions for future reference.
 
-## Assignment
-In J, assignment is the process of binding a value to a name, and it's done using **copulas**. There are two main types of assignment:
-
-- **Global Assignment (`=:`)**: This assigns a value to a name globally, meaning the name can be used anywhere in your code after the assignment.
-- **Local Assignment (`=.`)**: This assigns a value to a name within a local scope, such as inside a function or control structure.
+`NB.` (from the Latin _nota bene_, "note well") starts a comment that runs to the end of the line.
 
 ## Nouns
-In J, data elements are called **nouns**. These can be:
-  * Numbers,
-  * Charaters, 
-  * Arrays of any dimension.
 
+Nouns are data: numbers, characters, and arrays of them.
+A list of numbers is written with spaces between the items.
+A negative number starts with an underscore, because `-` is a verb.
+
+```j
+   3
+3
+   1 2 3
+1 2 3
+   _5
+_5
+```
 
 ## Verbs
-In J, **verbs** are the equivalent of functions or operators in other programming languages. They act on data, which are known as nouns, to produce results. Verbs can be either a **monad** (a verb that take only one argument) or **dyad** (a verb that take two arguments) or **ambivalent** (a verb that can operate either as monad or dyad).
 
-For example, the built-in verb `+` can be used:
- * as a monad, `+` returns the [complex conjugate](https://en.wikipedia.org/wiki/Complex_conjugate) of its **argument**, so `+ 3` yields `3`
- * as a dyad `+`, adds two numbers together, as in `3 + 4`, which yields `7`.
+A verb takes either one argument, on its right, or two arguments, one on each side.
+Used with one argument it is a **monad**, with two it is a **dyad**.
+Most symbols have both meanings, and the arguments decide which one applies.
 
-### Define your own (explicit) verbs
-**Explicit definitions** are a powerful way to create user-defined verbs. This feature allows you to define complex operations using a more traditional, procedural style of programming. 
-
-An explicit definition of a verb in J looks like:
 ```j
-  double =: monad define 
-    2 * y
-  )
-```
-where:
-* `monad define` is the header of the verb:
-    * the **name** `monad` is defined in j's **stlib** and inform the type of verb will be created, in this case a **monadic** verb
-    * the name `define` is also from stdlib tells that the body of our verb is defined on the following lines
- * `2 * y` is the body of the verb:
-    * `*` is the a multiplication primitive
-    * the name `y` is automacally defined inside an explicit definition and acts as placeholder for the verbs argument
-* and finally `)` indicates the end of the definition.
-
-
-for **dyads** the structure is the same: 
-```j
-  times =: dyad define
-    x * y
-  )
-```
-The difference being:
-* the name `dyad` indicating the type of verb is being created
-* the name `x` is also available inside the definition representing the **left argument** of the function while `y` represents the **right argument**.
-
-If your verb contains only one expression it can be define in a single line as below:
-```j
-  double=: monad : '2 * y'
-  times =: dyad : 'x * y'
+   10 - 4     NB. dyad: subtract
+6
+   - 4        NB. monad: negate
+_4
+   8 % 2      NB. dyad: divide
+4
+   % 2        NB. monad: reciprocal
+0.5
 ```
 
+## Right to left
+
+All verbs have the same precedence.
+Each verb takes everything to its right as its right argument, so evaluation runs from right to left.
+Use parentheses to change the order.
+
+```j
+   2 * 3 + 4
+14
+   (2 * 3) + 4
+10
+   10 - 5 - 2
+7
+```
+
+## Assignment
+
+`=:` gives a name to a value.
+A sentence that ends in an assignment displays nothing, so type the name to see its value.
+
+```j
+   price =: 20
+   price * 3
+60
+```
+
+## Defining verbs
+
+Write the body of a verb between `{{` and `}}`.
+Inside it, `y` is the right argument and `x` is the left argument.
+The result is the value of the last sentence.
+
+```j
+   double =: {{ 2 * y }}
+   double 5
+10
+   add_twice =: {{ x + 2 * y }}
+   1 add_twice 10
+21
+```
+
+A definition that mentions only `y` is a monad, and one that also mentions `x` is a dyad.
+
+Avoid `m`, `n`, `u` and `v` as names inside `{{ }}`.
+They stand for the operands of adverbs and conjunctions, so using one of them defines a modifier instead of a verb.
+
+## Global and local assignment
+
+There are two copulas, as J calls its assignment symbols:
+
+- `=:` assigns globally.
+- `=.` assigns locally when it is used inside a definition, so the name disappears when the verb finishes.
+
+```j
+   area =: {{
+  height =. 10
+  y * height
+}}
+   area 3
+30
+```
+
+Typed directly into a session there is no enclosing definition, so `=.` creates an ordinary global name.
+
+## Older definition forms
+
+Direct definitions with `{{ }}` arrived with J 9.
+Older code uses these equivalent forms, which you will meet in books and libraries:
+
+```j
+triple =: 3 : '3 * y'
+times  =: 4 : 'x * y'
+
+triple_again =: monad define
+  3 * y
+)
+```
+
+```j
+   triple 5
+15
+   4 times 5
+20
+   triple_again 5
+15
+```
