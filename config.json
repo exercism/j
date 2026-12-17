@@ -441,6 +441,14 @@
         "practices": [],
         "prerequisites": [],
         "difficulty": 3
+      },
+      {
+        "slug": "word-count",
+        "name": "Word Count",
+        "uuid": "850f0b18-fece-4595-9059-ca0305a0ef48",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2
       }
     ]
   },
