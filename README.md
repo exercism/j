@@ -4,12 +4,6 @@
 
 Exercism exercises in J.
 
-```exercism/note
-This track is not yet launched.
-The list of implemented exercises can be viewed [on Exercism][exercises-link].
-If you wish to work on this track, please post in the [Exercism Community Forum][forum-link] to discuss it with the team.
-```
-
 ## Testing
 
 The test scripts require a local J installation (with `jconsole` on your `PATH`) and the `general/unittest` package.
@@ -141,8 +135,6 @@ The template syntax, the names and helpers available in a template, and worked e
 [configlet-workflow-link]: https://github.com/exercism/j/actions/workflows/configlet.yml
 [test-badge]: https://github.com/exercism/j/actions/workflows/test.yml/badge.svg
 [test-workflow-link]: https://github.com/exercism/j/actions/workflows/test.yml
-[exercises-link]: https://exercism.org/tracks/j/exercises
-[forum-link]: https://forum.exercism.org/c/exercism/building-exercism/125
 [installation-link]: docs/INSTALLATION.md
 [test-runners-link]: https://exercism.org/docs/building/tooling/test-runners
 [docker-link]: https://exercism.org/docs/building/tooling/test-runners/docker
