@@ -2,7 +2,7 @@
 
 ## Numbers in J
 
-J's integers are 64 bits wide: the largest integer posible is `9223372036854775807`, that is `2^63 - 1`.
+J's integers are 64 bits wide: the largest integer possible is `9223372036854775807`, that is `2^63 - 1`.
 A result above that becomes a floating-point number, which can't tell nearby integers apart beyond `2^53` (about 16 digits), as shown below:
 
 ```j
