@@ -4,8 +4,8 @@ flatten_test_01_ignore=: 0
 test_flatten_test_01  =: monad define
   Description=: 'empty'
 
-  array   =. 0$00
-  expected=. 0$00
+  array   =. ''
+  expected=. ''
   assert expected -: flatten array
 )
 
@@ -23,7 +23,7 @@ test_flatten_test_03  =: monad define
   Description=: 'flattens a nested array'
 
   array   =. ,<,<0$00
-  expected=. 0$00
+  expected=. ''
   assert expected -: flatten array
 )
 
@@ -95,7 +95,7 @@ test_flatten_test_11  =: monad define
   Description=: 'all values in nested array are null'
 
   array   =. (<0$00),(<,<,<,<0$00),(<0$00),(<0$00),(<(<(0$00);0$00),<0$00),<0$00
-  expected=. 0$00
+  expected=. ''
   assert expected -: flatten array
 )
 
