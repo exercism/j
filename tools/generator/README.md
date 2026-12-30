@@ -39,6 +39,8 @@ Three kinds of tag, as in Jinja:
 Jinja's `{{ }}` is replaced by `{= =}` so that `{{ }}`, a direct definition in J,
 can be written in a template as plain text, without escaping.
 Inside `{% %}` and `{= =}` a J string may contain `%}` or `=}`.
+A template runs as one J verb that collects its text in the local `out` and reads the testsuite
+from `y`: do not assign either name in a template.
 
 A line holding only a `{% %}` or `{# #}` tag disappears from the output,
 newline included; `{= =}` never removes a line:
@@ -185,38 +187,39 @@ For values the template builds itself, give the names as `x` and the J literals 
 ### A test that expects an error
 
 The test needs an `_expect` line and calls the verb without `assert`. From the
-collatz-conjecture template:
+hamming template:
 
 ```
 {% for_t. tests do. %}
 
 {= ignoreline t =}
 {% if. iserror__t do. %}
-{= testid t =}_expect=: 'domain error'
+{= testid t =}_expect=: 'length error'
 {% end. %}
 {= testname t =}  =: monad define
   {= descriptionline t =}
 
 {= assignlines t =}
 {% if. iserror__t do. %}
-  {= asmonad t =}
+  {= asdyad t =}
 {% else. %}
-  assert expected -: {= asmonad t =}
+  assert expected -: {= asdyad t =}
 {% end. %}
 )
 {% end. %}
 ```
 
-For `zero is an error` this writes:
+For `disallow second strand longer` this writes:
 
 ```j
-steps_test_05_ignore=: 1 NB. Change this value to 0 to run this test
-steps_test_05_expect=: 'domain error'
-test_steps_test_05  =: monad define
-  Description=: 'zero is an error'
+distance_test_07_ignore=: 1 NB. Change this value to 0 to run this test
+distance_test_07_expect=: 'length error'
+test_distance_test_07  =: monad define
+  Description=: 'disallow second strand longer'
 
-  number=. 0
-  steps 0
+  strand1=. 'ATA'
+  strand2=. 'AGTG'
+  ('ATA') distance 'AGTG'
 )
 ```
 

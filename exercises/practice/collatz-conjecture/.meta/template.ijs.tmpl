@@ -9,11 +9,12 @@ load {= solutionfile =}
 {= testname t =}  =: monad define
   {= descriptionline t =}
 
-{= assignlines t =}
 {% if. iserror__t do. %}
-  {= asmonad t =}
+{# a solution may stop with a domain error or return _1 #}
+{= (argnames__t , <'expected') assignlines argslit__t , <'_1' =}
 {% else. %}
-  assert expected -: {= asmonad t =}
+{= assignlines t =}
 {% end. %}
+  assert expected -: {= asmonad t =}
 )
 {% end. %}

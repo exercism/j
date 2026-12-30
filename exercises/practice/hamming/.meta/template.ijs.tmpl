@@ -1,0 +1,19 @@
+load {= solutionfile =}
+
+{% for_t. tests do. %}
+
+{= ignoreline t =}
+{% if. iserror__t do. %}
+{= testid t =}_expect=: 'length error'
+{% end. %}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= assignlines t =}
+{% if. iserror__t do. %}
+  {= asdyad t =}
+{% else. %}
+  assert expected -: {= asdyad t =}
+{% end. %}
+)
+{% end. %}

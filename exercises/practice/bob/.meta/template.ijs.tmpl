@@ -1,0 +1,13 @@
+load {= solutionfile =}
+{# response gives a boxed string #}
+
+{% for_t. tests do. %}
+
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= assignlines t =}
+  assert expected =&> {= asmonad t =}
+)
+{% end. %}

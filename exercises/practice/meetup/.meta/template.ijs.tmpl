@@ -1,0 +1,14 @@
+load {= solutionfile =}
+{# the date is a list: year month day #}
+
+{% for_t. tests do. %}
+{% date =. ' ' (I. '-' = expected__t)} expected__t %}
+
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= (argnames__t , <'expected') assignlines argslit__t , <date =}
+  assert expected =&, meetup {= ';' joinstring argslit__t =}
+)
+{% end. %}

@@ -1,0 +1,14 @@
+load {= solutionfile =}
+{# categories are written with _ for spaces: 'full_house' #}
+
+{% for_t. tests do. %}
+{% args =. ({. argslit__t) , < quote '_' (I. ' ' = c)} c =. 1 {:: args__t %}
+
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= (argnames__t , <'expected') assignlines args , <expectlit__t =}
+  assert expected -: {= (1 {:: args) =} score {= 0 {:: args =}
+)
+{% end. %}

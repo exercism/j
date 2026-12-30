@@ -1,0 +1,15 @@
+load {= solutionfile =}
+{# items: weight then value per item: '' for none, 100 1 for one, 2 5, 4 40 ,: 6 30 for more #}
+
+{% for_t. tests do. %}
+{% rows =. ": each <"1 (_2 ]\ ; ; {:"1 each 1 {:: args__t) %}
+{% select. # rows case. 0 do. items =. '''''' case. 1 do. items =. 0 {:: rows case. do. items =. (', ' joinstring }: rows) , ' ,: ' , > {: rows end. %}
+
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= ('maximumWeight';'items';'expected') assignlines ({. argslit__t) , (<items) , <expectlit__t =}
+  assert expected -: {= > {. argslit__t =} maximum_value {= items =}
+)
+{% end. %}

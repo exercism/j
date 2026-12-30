@@ -1,0 +1,12 @@
+load {= solutionfile =}
+{# hello_world is a noun: the solution assigns the greeting to it #}
+
+{% for_t. tests do. %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= assignlines t =}
+  assert expected -: hello_world
+)
+{% end. %}
