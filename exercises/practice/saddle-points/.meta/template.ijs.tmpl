@@ -1,0 +1,29 @@
+load {= solutionfile =}
+
+{# The matrix is written row by row, as in game-of-life:  9 8 7 , 5 3 2 ,: 6 6 7
+   A matrix with fewer than two columns can't be written that way, so it uses $ :
+     [[2], [1], [4], [1]] -> 4 1 $ 2 1 4 1        [[]] -> 1 0 $ 0
+   The saddle points are a table with one row per point: row index, column index,
+   counted from 0 as everywhere in J ({"row": 2, "column": 1} -> 1 0).
+   The canonical order of the points isn't meaningful, so both sides are sorted. #}
+{# rc: one json object -> its row and column, as numbers #}
+{% rc =. ;@({:"1 {~ ({."1) i. (;:'row column')"_) %}
+{% for_t. tests do. %}
+{% m =. > > {. args__t %}
+{% if. 1 < {: $ m do. %}
+{% mlit =. dltb (' , ' joinstring ": each }: <"1 m) , ' ,: ' , ": {: m %}
+{% else. %}
+{% mlit =. (": $ m) , ' $ ' , (": , m) , (0 = # , m) # '0' %}
+{% end. %}
+{# n 2 $ keeps the table shape when there are no points; the extra 0 keeps it numeric #}
+{% pts =. ((# expected__t) , 2) $ <: (; rc each expected__t) , 0 %}
+{% plit =. (": $ pts) , ' $ ' , (": , pts) , (0 = # pts) # '0' %}
+{= ignoreline t =}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{= (argnames__t , <'expected') assignlines mlit ; plit =}
+  assert (/:~ expected) -: /:~ saddle_points matrix
+)
+
+{% end. %}
