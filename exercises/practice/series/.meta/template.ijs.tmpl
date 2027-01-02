@@ -1,0 +1,25 @@
+load {= solutionfile =}
+
+{% for_t. tests do. %}
+{% names =. snake each argnames__t %}
+{= ignoreline t =}
+{% if. iserror__t do. %}
+{= testid t =}_expect=: 'domain error'
+{% end. %}
+{= testname t =}  =: monad define
+  {= descriptionline t =}
+
+{% if. iserror__t do. %}
+{= names assignlines argslit__t =}
+  assert 0 = # slice_length slices series
+{% elseif. 1 = # expected__t do. %}
+{= (names , <'expected') assignlines argslit__t , <',:' , lit 0 {:: expected__t =}
+  assert expected -: slice_length slices series
+{% else. %}
+{% rows =. quote each expected__t %}
+{= (names , <'expected') assignlines argslit__t , <(',' joinstring }: rows) , ',:' , > {: rows =}
+  assert expected -: slice_length slices series
+{% end. %}
+)
+
+{% end. %}
