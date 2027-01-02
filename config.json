@@ -482,6 +482,14 @@
         "practices": [],
         "prerequisites": [],
         "difficulty": 2
+      },
+      {
+        "slug": "series",
+        "name": "Series",
+        "uuid": "5b2fb5f3-6f6f-4d89-94b7-c2fa43650982",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2
       }
     ]
   },
